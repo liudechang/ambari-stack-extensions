@@ -1,0 +1,10 @@
+Ambari Stack Extensions
+Copyright 2026 ambari-stack-extensions contributors
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+
+The service definitions are designed for use with Apache Ambari and Apache
+Bigtop. Apache Ambari, Apache Bigtop, Apache Doris, Apache Kylin and Apache
+RocketMQ are trademarks of The Apache Software Foundation. Elasticsearch,
+Kibana, Logstash, Beats and Elastic APM are trademarks of Elastic N.V.

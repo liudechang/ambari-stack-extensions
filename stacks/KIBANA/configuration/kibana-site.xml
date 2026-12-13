@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>server_port</name>
+        <value>5601</value>
+        <description>Kibana Web 端口</description>
+        <display-name>Web 端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>server_host</name>
+        <value>0.0.0.0</value>
+        <description>监听地址</description>
+        <display-name>监听地址</display-name>
+    </property>
+
+    <property>
+        <name>server_name</name>
+        <value>poc-kibana</value>
+        <description>Kibana 实例名称</description>
+        <display-name>实例名称</display-name>
+    </property>
+
+    <property>
+        <name>i18n_locale</name>
+        <value>zh-CN</value>
+        <description>Kibana 界面语言（zh-CN 简体中文，en 英文）</description>
+        <display-name>界面语言</display-name>
+    </property>
+
+    <property>
+        <name>elasticsearch_hosts</name>
+        <value>http://ambari-node2.example.com:9200</value>
+        <description>Elasticsearch 地址（逗号分隔多个）</description>
+        <display-name>Elasticsearch 地址</display-name>
+    </property>
+
+    <property>
+        <name>elasticsearch_username</name>
+        <value>kibana_system</value>
+        <description>Kibana 连接 Elasticsearch 的内置用户（需 elasticsearch_password 同时配置）</description>
+        <display-name>Elasticsearch 用户</display-name>
+    </property>
+
+    <property>
+        <name>elasticsearch_password</name>
+        <value>CHANGE_ME</value>
+        <description>Kibana 连接 Elasticsearch 的密码</description>
+        <display-name>Elasticsearch 密码</display-name>
+        <value-attributes>
+            <type>password</type>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>encrypted_saved_objects_key</name>
+        <value>poc-kibana-encrypted-saved-objects-key-2026</value>
+        <description>加密已保存对象密钥（Alerting/Security 需要，至少 32 字符）</description>
+        <display-name>加密对象密钥</display-name>
+    </property>
+
+    <property>
+        <name>security_encryption_key</name>
+        <value>poc-kibana-security-encryption-key-2026-xyz</value>
+        <description>Kibana Security 会话加密密钥（至少 32 字符）</description>
+        <display-name>Security 加密密钥</display-name>
+    </property>
+
+    <property>
+        <name>reporting_encryption_key</name>
+        <value>poc-kibana-reporting-encryption-key-2026</value>
+        <description>Reporting 加密密钥（至少 32 字符）</description>
+        <display-name>Reporting 加密密钥</display-name>
+    </property>
+
+</configuration>

@@ -1,0 +1,23 @@
+{
+  "name": "default",
+  "description": "Default quick links for KYLIN",
+  "configuration": {
+    "links": [
+      {
+        "name": "kylin_web_ui",
+        "label": "Kylin Web UI",
+        "component_name": "KYLIN_SERVER",
+        "url": "%@://%@:%@/kylin/",
+        "requires_user_name": "false",
+        "port": {
+          "http_property": "server_port",
+          "http_default_port": "7070",
+          "https_property": "server_port",
+          "https_default_port": "7070",
+          "regex": "",
+          "site": "kylin-properties"
+        }
+      }
+    ]
+  }
+}

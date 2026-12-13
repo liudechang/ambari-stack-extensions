@@ -1,0 +1,353 @@
+{
+  "layouts": [
+    {
+      "layout_name": "default_doris_dashboard",
+      "display_name": "Standard Doris Dashboard",
+      "section_name": "DORIS_SUMMARY",
+      "widgetLayoutInfo": [
+        {
+          "widget_name": "Doris FE CPU Usage",
+          "description": "CPU usage of the host running the Doris FE.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "cpu_user",
+              "metric_path": "metrics/cpu/cpu_user",
+              "service_name": "DORIS",
+              "component_name": "DORIS_FE"
+            },
+            {
+              "name": "cpu_system",
+              "metric_path": "metrics/cpu/cpu_system",
+              "service_name": "DORIS",
+              "component_name": "DORIS_FE"
+            }
+          ],
+          "values": [
+            {
+              "name": "User",
+              "value": "${cpu_user}"
+            },
+            {
+              "name": "System",
+              "value": "${cpu_system}"
+            }
+          ],
+          "properties": {
+            "graph_type": "LINE",
+            "time_range": "1",
+            "display_unit": "%"
+          }
+        },
+        {
+          "widget_name": "Doris FE Memory Usage",
+          "description": "Memory usage of the host running the Doris FE.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "mem_total",
+              "metric_path": "metrics/memory/mem_total",
+              "service_name": "DORIS",
+              "component_name": "DORIS_FE"
+            },
+            {
+              "name": "mem_free",
+              "metric_path": "metrics/memory/mem_free",
+              "service_name": "DORIS",
+              "component_name": "DORIS_FE"
+            }
+          ],
+          "values": [
+            {
+              "name": "Total",
+              "value": "${mem_total/1048576}"
+            },
+            {
+              "name": "Free",
+              "value": "${mem_free/1048576}"
+            }
+          ],
+          "properties": {
+            "graph_type": "LINE",
+            "time_range": "1",
+            "display_unit": "GB"
+          }
+        },
+        {
+          "widget_name": "Doris FE Disk Usage",
+          "description": "Disk usage of the host running the Doris FE.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "disk_total",
+              "metric_path": "metrics/disk/disk_total",
+              "service_name": "DORIS",
+              "component_name": "DORIS_FE"
+            },
+            {
+              "name": "disk_free",
+              "metric_path": "metrics/disk/disk_free",
+              "service_name": "DORIS",
+              "component_name": "DORIS_FE"
+            }
+          ],
+          "values": [
+            {
+              "name": "Total",
+              "value": "${disk_total/1048576}"
+            },
+            {
+              "name": "Free",
+              "value": "${disk_free/1048576}"
+            }
+          ],
+          "properties": {
+            "graph_type": "LINE",
+            "time_range": "1",
+            "display_unit": "GB"
+          }
+        },
+        {
+          "widget_name": "Doris BE CPU Usage",
+          "description": "CPU usage of the host running the Doris BE.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "cpu_user",
+              "metric_path": "metrics/cpu/cpu_user",
+              "service_name": "DORIS",
+              "component_name": "DORIS_BE"
+            },
+            {
+              "name": "cpu_system",
+              "metric_path": "metrics/cpu/cpu_system",
+              "service_name": "DORIS",
+              "component_name": "DORIS_BE"
+            }
+          ],
+          "values": [
+            {
+              "name": "User",
+              "value": "${cpu_user}"
+            },
+            {
+              "name": "System",
+              "value": "${cpu_system}"
+            }
+          ],
+          "properties": {
+            "graph_type": "LINE",
+            "time_range": "1",
+            "display_unit": "%"
+          }
+        },
+        {
+          "widget_name": "Doris BE Memory Usage",
+          "description": "Memory usage of the host running the Doris BE.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "mem_total",
+              "metric_path": "metrics/memory/mem_total",
+              "service_name": "DORIS",
+              "component_name": "DORIS_BE"
+            },
+            {
+              "name": "mem_free",
+              "metric_path": "metrics/memory/mem_free",
+              "service_name": "DORIS",
+              "component_name": "DORIS_BE"
+            }
+          ],
+          "values": [
+            {
+              "name": "Total",
+              "value": "${mem_total/1048576}"
+            },
+            {
+              "name": "Free",
+              "value": "${mem_free/1048576}"
+            }
+          ],
+          "properties": {
+            "graph_type": "LINE",
+            "time_range": "1",
+            "display_unit": "GB"
+          }
+        },
+        {
+          "widget_name": "Doris BE Network I/O",
+          "description": "Network traffic of the host running the Doris BE.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "bytes_in",
+              "metric_path": "metrics/network/bytes_in",
+              "service_name": "DORIS",
+              "component_name": "DORIS_BE"
+            },
+            {
+              "name": "bytes_out",
+              "metric_path": "metrics/network/bytes_out",
+              "service_name": "DORIS",
+              "component_name": "DORIS_BE"
+            }
+          ],
+          "values": [
+            {
+              "name": "In",
+              "value": "${bytes_in/1024}"
+            },
+            {
+              "name": "Out",
+              "value": "${bytes_out/1024}"
+            }
+          ],
+          "properties": {
+            "graph_type": "LINE",
+            "time_range": "1",
+            "display_unit": "KB"
+          }
+        }
+      ]
+    },
+    {
+      "layout_name": "default_doris_heatmap",
+      "display_name": "Standard Doris Heatmap",
+      "section_name": "DORIS_HEATMAPS",
+      "widgetLayoutInfo": [
+        {
+          "widget_name": "Doris FE CPU User",
+          "default_section_name": "DORIS_HEATMAPS",
+          "description": "CPU user usage of the Doris FE host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "cpu_user",
+              "metric_path": "metrics/cpu/cpu_user",
+              "service_name": "DORIS",
+              "component_name": "DORIS_FE"
+            }
+          ],
+          "values": [
+            {
+              "name": "Doris FE CPU User",
+              "value": "${cpu_user}"
+            }
+          ],
+          "properties": {
+            "display_unit": "%",
+            "max_limit": "100"
+          }
+        },
+        {
+          "widget_name": "Doris FE Memory Free",
+          "default_section_name": "DORIS_HEATMAPS",
+          "description": "Free memory of the Doris FE host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "mem_free",
+              "metric_path": "metrics/memory/mem_free",
+              "service_name": "DORIS",
+              "component_name": "DORIS_FE"
+            }
+          ],
+          "values": [
+            {
+              "name": "Doris FE Memory Free",
+              "value": "${mem_free/1048576}"
+            }
+          ],
+          "properties": {
+            "display_unit": "GB",
+            "max_limit": "32"
+          }
+        },
+        {
+          "widget_name": "Doris BE CPU User",
+          "default_section_name": "DORIS_HEATMAPS",
+          "description": "CPU user usage of the Doris BE host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "cpu_user",
+              "metric_path": "metrics/cpu/cpu_user",
+              "service_name": "DORIS",
+              "component_name": "DORIS_BE"
+            }
+          ],
+          "values": [
+            {
+              "name": "Doris BE CPU User",
+              "value": "${cpu_user}"
+            }
+          ],
+          "properties": {
+            "display_unit": "%",
+            "max_limit": "100"
+          }
+        },
+        {
+          "widget_name": "Doris BE Memory Free",
+          "default_section_name": "DORIS_HEATMAPS",
+          "description": "Free memory of the Doris BE host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "mem_free",
+              "metric_path": "metrics/memory/mem_free",
+              "service_name": "DORIS",
+              "component_name": "DORIS_BE"
+            }
+          ],
+          "values": [
+            {
+              "name": "Doris BE Memory Free",
+              "value": "${mem_free/1048576}"
+            }
+          ],
+          "properties": {
+            "display_unit": "GB",
+            "max_limit": "32"
+          }
+        },
+        {
+          "widget_name": "Doris BE Disk Free",
+          "default_section_name": "DORIS_HEATMAPS",
+          "description": "Free disk of the Doris BE host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "disk_free",
+              "metric_path": "metrics/disk/disk_free",
+              "service_name": "DORIS",
+              "component_name": "DORIS_BE"
+            }
+          ],
+          "values": [
+            {
+              "name": "Doris BE Disk Free",
+              "value": "${disk_free/1048576}"
+            }
+          ],
+          "properties": {
+            "display_unit": "GB",
+            "max_limit": "200"
+          }
+        }
+      ]
+    }
+  ]
+}

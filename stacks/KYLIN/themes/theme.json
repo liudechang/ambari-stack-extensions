@@ -1,0 +1,88 @@
+{
+  "name": "default",
+  "description": "Default theme for KYLIN service",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "settings",
+            "display-name": "Settings",
+            "layout": {
+              "tab-columns": "2",
+              "tab-rows": "1",
+              "sections": [
+                {
+                  "name": "section-kylin",
+                  "display-name": "Kylin Server",
+                  "row-index": "0",
+                  "column-index": "0",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-kylin-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                },
+                {
+                  "name": "section-general",
+                  "display-name": "General",
+                  "row-index": "0",
+                  "column-index": "1",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-general-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "widgets": [
+      { "config": "kylin-properties/server_port", "widget": { "type": "text-field" } },
+      { "config": "kylin-properties/server_mode", "widget": { "type": "text-field" } },
+      { "config": "kylin-properties/zk_connect_string", "widget": { "type": "text-field" } },
+      { "config": "kylin-properties/metadata_url", "widget": { "type": "text-field" } },
+      { "config": "kylin-properties/hdfs_working_dir", "widget": { "type": "text-field" } },
+      { "config": "kylin-env/kylin_home", "widget": { "type": "directory" } },
+      { "config": "kylin-env/kylin_user", "widget": { "type": "text-field" } },
+      { "config": "kylin-env/java_home", "widget": { "type": "directory" } },
+      { "config": "kylin-env/kylin_heap_size", "widget": { "type": "text-field" } },
+      { "config": "kylin-env/hadoop_conf_dir", "widget": { "type": "directory" } }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        { "config": "kylin-properties/server_port", "subsection-name": "subsection-kylin-col1" },
+        { "config": "kylin-properties/server_mode", "subsection-name": "subsection-kylin-col1" },
+        { "config": "kylin-properties/zk_connect_string", "subsection-name": "subsection-kylin-col1" },
+        { "config": "kylin-properties/metadata_url", "subsection-name": "subsection-kylin-col1" },
+        { "config": "kylin-properties/hdfs_working_dir", "subsection-name": "subsection-kylin-col1" },
+        { "config": "kylin-env/kylin_home", "subsection-name": "subsection-general-col1" },
+        { "config": "kylin-env/kylin_user", "subsection-name": "subsection-general-col1" },
+        { "config": "kylin-env/java_home", "subsection-name": "subsection-general-col1" },
+        { "config": "kylin-env/kylin_heap_size", "subsection-name": "subsection-general-col1" },
+        { "config": "kylin-env/hadoop_conf_dir", "subsection-name": "subsection-general-col1" }
+      ]
+    }
+  }
+}

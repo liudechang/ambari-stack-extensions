@@ -1,0 +1,5 @@
+{
+  "general_deps": {
+    "LOGSTASH_SERVICE_CHECK-SERVICE_CHECK": ["LOGSTASH_SERVER-START"]
+  }
+}

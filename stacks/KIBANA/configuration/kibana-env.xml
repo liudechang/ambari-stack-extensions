@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>kibana_home</name>
+        <value>/data/kibana/kibana-9.2.3</value>
+        <description>Kibana 安装根目录（包含 bin/config/node）</description>
+        <display-name>Kibana 安装目录</display-name>
+    </property>
+
+    <property>
+        <name>kibana_user</name>
+        <value>kibana</value>
+        <description>运行 Kibana 的系统用户</description>
+        <display-name>运行用户</display-name>
+    </property>
+
+    <property>
+        <name>heap_size</name>
+        <value>512</value>
+        <description>Node.js 堆上限（--max-old-space-size，MB）</description>
+        <display-name>Node 堆大小</display-name>
+        <value-attributes>
+            <type>int</type>
+            <unit>MB</unit>
+            <minimum>256</minimum>
+            <maximum>4096</maximum>
+            <increment-step>128</increment-step>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>data_dir</name>
+        <value>/data/kibana/data</value>
+        <description>Kibana 数据目录</description>
+        <display-name>数据目录</display-name>
+    </property>
+
+    <property>
+        <name>log_dir</name>
+        <value>/data/kibana/logs</value>
+        <description>Kibana 日志目录</description>
+        <display-name>日志目录</display-name>
+    </property>
+
+    <property>
+        <name>pid_dir</name>
+        <value>/data/kibana/run</value>
+        <description>PID 文件目录</description>
+        <display-name>PID 目录</display-name>
+    </property>
+
+</configuration>

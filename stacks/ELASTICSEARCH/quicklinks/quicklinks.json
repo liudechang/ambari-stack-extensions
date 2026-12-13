@@ -1,0 +1,23 @@
+{
+  "name": "default",
+  "description": "Default quick links for ELASTICSEARCH",
+  "configuration": {
+    "links": [
+      {
+        "name": "elasticsearch_api",
+        "label": "Elasticsearch API",
+        "component_name": "ELASTICSEARCH_SERVER",
+        "url": "%@://%@:%@/",
+        "requires_user_name": "false",
+        "port": {
+          "http_property": "http_port",
+          "http_default_port": "9200",
+          "https_property": "http_port",
+          "https_default_port": "9200",
+          "regex": "",
+          "site": "elasticsearch-site"
+        }
+      }
+    ]
+  }
+}

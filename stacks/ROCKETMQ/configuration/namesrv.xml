@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>listen_port</name>
+        <value>9876</value>
+        <description>NameServer TCP 监听端口（客户端与 Broker 通过此端口获取路由）</description>
+        <display-name>NameServer 端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+</configuration>

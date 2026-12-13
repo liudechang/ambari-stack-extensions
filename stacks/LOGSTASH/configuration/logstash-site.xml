@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>api_port</name>
+        <value>9600</value>
+        <description>Logstash 监控 API 端口</description>
+        <display-name>API 端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>beats_port</name>
+        <value>5044</value>
+        <description>Beats 输入端口（Filebeat/Metricbeat 等）</description>
+        <display-name>Beats 端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>tcp_port</name>
+        <value>5000</value>
+        <description>TCP JSON 输入端口（便于测试）</description>
+        <display-name>TCP 输入端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>elasticsearch_hosts</name>
+        <value>http://ambari-node2.example.com:9200</value>
+        <description>输出目标 Elasticsearch 地址（逗号分隔多个）</description>
+        <display-name>Elasticsearch 地址</display-name>
+    </property>
+
+    <property>
+        <name>elasticsearch_username</name>
+        <value>logstash_internal</value>
+        <description>Logstash 写入 Elasticsearch 的用户（需有 logstash-* 写权限）</description>
+        <display-name>Elasticsearch 用户</display-name>
+    </property>
+
+    <property>
+        <name>elasticsearch_password</name>
+        <value>CHANGE_ME</value>
+        <description>Logstash 写入 Elasticsearch 的密码</description>
+        <display-name>Elasticsearch 密码</display-name>
+        <value-attributes>
+            <type>password</type>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>pipeline_workers</name>
+        <value>2</value>
+        <description>Pipeline 工作线程数</description>
+        <display-name>Pipeline 线程数</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1</minimum>
+            <maximum>16</maximum>
+        </value-attributes>
+    </property>
+
+</configuration>

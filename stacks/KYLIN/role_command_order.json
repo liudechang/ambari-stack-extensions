@@ -1,0 +1,5 @@
+{
+  "general_deps": {
+    "KYLIN_SERVICE_CHECK-SERVICE_CHECK": ["KYLIN_SERVER-START"]
+  }
+}

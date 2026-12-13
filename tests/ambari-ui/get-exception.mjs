@@ -1,0 +1,25 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const AMBARI = 'http://192.0.2.11:8080';
+const PROFILE = 'C:/Users/Administrator/AppData/Local/Temp/chrome-exc';
+const basic = 'Basic ' + Buffer.from('admin:CHANGE_ME').toString('base64');
+const login = await fetch(AMBARI + '/api/v1/login', { method: 'POST', headers: { Authorization: basic } });
+const sessionCookie = login.headers.getSetCookie().map(c => c.split(';')[0]).find(c => c.toUpperCase().startsWith('AMBARISESSIONID'));
+const [cName, cValue] = sessionCookie.split('=');
+fs.rmSync(PROFILE, { recursive: true, force: true });
+const chrome = spawn(CHROME, ['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=9233','--user-data-dir='+PROFILE,'about:blank'], { stdio: 'ignore' });
+const wait = ms => new Promise(r => setTimeout(r, ms));
+for (let i=0;i<40;i++){ try { await fetch('http://127.0.0.1:9233/json/version'); break; } catch { await wait(500); } }
+const tab = await (await fetch('http://127.0.0.1:9233/json/new?about:blank',{method:'PUT'})).json();
+const ws = new WebSocket(tab.webSocketDebuggerUrl);
+await new Promise((res,rej)=>{ws.onopen=res;ws.onerror=rej;});
+let seq=0; const pending=new Map(); const excs=[];
+ws.onmessage=ev=>{const m=JSON.parse(ev.data); if(m.id&&pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id);} if(m.method==='Runtime.exceptionThrown'){ const e=m.params.exceptionDetails; excs.push('LINE '+e.lineNumber+': '+(e.exception&&e.exception.description||e.text)); }};
+const send=(method,params={})=>{const id=++seq;return new Promise(res=>{pending.set(id,res);ws.send(JSON.stringify({id,method,params}));});};
+await send('Page.enable'); await send('Runtime.enable');
+await send('Network.setCookie',{name:cName,value:cValue,domain:'192.0.2.11',path:'/'});
+await send('Page.navigate',{url:AMBARI+'/'});
+await wait(30000);
+console.log(excs.join('\n=====\n'));
+ws.close(); chrome.kill(); process.exit(0);

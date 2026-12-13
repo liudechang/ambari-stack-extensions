@@ -1,0 +1,64 @@
+{{!
+* Licensed to the Apache Software Foundation (ASF) under one
+* or more contributor license agreements.  See the NOTICE file
+* distributed with this work for additional information
+* regarding copyright ownership.  The ASF licenses this file
+* to you under the Apache License, Version 2.0 (the
+* "License"); you may not use this file except in compliance
+* with the License.  You may obtain a copy of the License at
+*
+*     http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+}}
+
+<div class="row component-summary">
+  {{view App.SummaryMasterComponentsView mastersCompBinding="view.parentView.mastersObj"
+    componentCommonWidgetsViewBinding="view.parentView.componentCommonWidgetsView"}}
+  <div class="col-md-12">
+    <div class="col-md-2">
+      {{#if view.parentView.showComponentsTitleForNonMasters}}
+        {{t dashboard.services.hdfs.summary.components}}
+      {{/if}}
+    </div>
+    <div class="col-md-10">
+      {{view App.SummarySlaveComponentsView slavesObjBinding="view.parentView.slavesObj"}}
+      {{view App.SummaryClientComponentsView clientsObjBinding="view.parentView.clientObj"}}
+    </div>
+  </div>
+</div>
+
+{{! Service Metrics Section }}
+<div class="col-md-12 metrics-summary not-separate-section">
+  <div class="col-md-2">
+    {{t dashboard.services.hdfs.summary.service-metrics}}
+  </div>
+  <div class="col-md-10">
+    <div class="row col-md-3 rocketmq-storage-usage">
+      <div class="summary-value">
+        <div class="main-info">{{view.storageUsedPercent}}</div>
+        <div class="info-desc">{{view.storageUsedDesc}}</div>
+      </div>
+      <div class="summary-label">Broker 存储</div>
+    </div>
+    <div class="row col-md-3 rocketmq-namesrv-nodes">
+      <div class="summary-value main-info">{{view.namesrvStarted}} / {{view.namesrvTotal}}</div>
+      <div class="summary-label">NameServer 节点</div>
+    </div>
+    <div class="row col-md-3 rocketmq-broker-nodes">
+      <div class="summary-value main-info">{{view.brokerStarted}} / {{view.brokerTotal}}</div>
+      <div class="summary-label">Broker 节点</div>
+    </div>
+    <div class="row col-md-3 rocketmq-broker-cpu">
+      <div class="summary-value">
+        <div class="main-info">{{view.brokerCpuPercent}}</div>
+        <div class="info-desc">{{view.brokerCpuDesc}}</div>
+      </div>
+      <div class="summary-label">Broker 主机 CPU</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>filebeat_home</name>
+        <value>/data/filebeat/filebeat-9.2.3-linux-x86_64</value>
+        <description>Filebeat 安装根目录</description>
+        <display-name>Filebeat 安装目录</display-name>
+    </property>
+
+    <property>
+        <name>run_as_user</name>
+        <value>root</value>
+        <description>运行用户（读取 /var/log 系统日志建议 root）</description>
+        <display-name>运行用户</display-name>
+    </property>
+
+    <property>
+        <name>log_dir</name>
+        <value>/data/filebeat/logs</value>
+        <description>日志目录</description>
+        <display-name>日志目录</display-name>
+    </property>
+
+    <property>
+        <name>pid_dir</name>
+        <value>/data/filebeat/run</value>
+        <description>PID 文件目录</description>
+        <display-name>PID 目录</display-name>
+    </property>
+
+    <property>
+        <name>data_dir</name>
+        <value>/data/filebeat/data</value>
+        <description>数据目录（registry）</description>
+        <display-name>数据目录</display-name>
+    </property>
+
+</configuration>

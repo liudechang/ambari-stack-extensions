@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>elasticsearch_home</name>
+        <value>/data/elasticsearch/elasticsearch-9.2.3</value>
+        <description>Elasticsearch 安装根目录（包含 bin/config/lib）</description>
+        <display-name>Elasticsearch 安装目录</display-name>
+    </property>
+
+    <property>
+        <name>elasticsearch_user</name>
+        <value>elasticsearch</value>
+        <description>运行 Elasticsearch 的系统用户（Elasticsearch 不允许以 root 运行）</description>
+        <display-name>运行用户</display-name>
+    </property>
+
+    <property>
+        <name>heap_size</name>
+        <value>1024</value>
+        <description>JVM 堆大小（-Xms/-Xmx 相同）</description>
+        <display-name>JVM 堆大小</display-name>
+        <value-attributes>
+            <type>int</type>
+            <unit>MB</unit>
+            <minimum>512</minimum>
+            <maximum>8192</maximum>
+            <increment-step>128</increment-step>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>data_dir</name>
+        <value>/data/elasticsearch/data</value>
+        <description>索引数据目录</description>
+        <display-name>数据目录</display-name>
+    </property>
+
+    <property>
+        <name>log_dir</name>
+        <value>/data/elasticsearch/logs</value>
+        <description>日志目录</description>
+        <display-name>日志目录</display-name>
+    </property>
+
+    <property>
+        <name>pid_dir</name>
+        <value>/data/elasticsearch/run</value>
+        <description>PID 文件目录</description>
+        <display-name>PID 目录</display-name>
+    </property>
+
+    <property>
+        <name>snapshot_repo_path</name>
+        <value>/data/elasticsearch/snapshots</value>
+        <description>本地文件系统快照仓库路径（写入 elasticsearch.yml 的 path.repo）</description>
+        <display-name>快照仓库路径</display-name>
+    </property>
+
+</configuration>

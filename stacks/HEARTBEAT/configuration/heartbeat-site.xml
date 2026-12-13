@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>elasticsearch_hosts</name>
+        <value>http://ambari-node2.example.com:9200</value>
+        <description>输出目标 Elasticsearch 地址</description>
+        <display-name>Elasticsearch 地址</display-name>
+    </property>
+
+    <property>
+        <name>kibana_host</name>
+        <value>http://ambari-node2.example.com:5601</value>
+        <description>Kibana 地址（用于 Uptime 应用）</description>
+        <display-name>Kibana 地址</display-name>
+    </property>
+
+    <property>
+        <name>elasticsearch_username</name>
+        <value>beats_writer</value>
+        <description>Heartbeat 写入 Elasticsearch 的用户</description>
+        <display-name>Elasticsearch 用户</display-name>
+    </property>
+
+    <property>
+        <name>elasticsearch_password</name>
+        <value>CHANGE_ME</value>
+        <description>Heartbeat 写入 Elasticsearch 的密码</description>
+        <display-name>Elasticsearch 密码</display-name>
+        <value-attributes>
+            <type>password</type>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>monitor_elasticsearch_username</name>
+        <value>es_reader</value>
+        <description>HTTP 心跳监控 Elasticsearch 所用只读用户</description>
+        <display-name>ES 监控用户</display-name>
+    </property>
+
+    <property>
+        <name>monitor_elasticsearch_password</name>
+        <value>CHANGE_ME</value>
+        <description>HTTP 心跳监控 Elasticsearch 的密码</description>
+        <display-name>ES 监控密码</display-name>
+        <value-attributes>
+            <type>password</type>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>monitor_elasticsearch_url</name>
+        <value>http://ambari-node2.example.com:9200/</value>
+        <description>Elasticsearch 监控 URL</description>
+        <display-name>监控 Elasticsearch</display-name>
+    </property>
+
+    <property>
+        <name>monitor_kibana_url</name>
+        <value>http://ambari-node2.example.com:5601/api/status</value>
+        <description>Kibana 监控 URL</description>
+        <display-name>监控 Kibana</display-name>
+    </property>
+
+    <property>
+        <name>monitor_logstash_url</name>
+        <value>http://ambari-node3.example.com:9600/</value>
+        <description>Logstash 监控 URL</description>
+        <display-name>监控 Logstash</display-name>
+    </property>
+
+    <property>
+        <name>monitor_apm_url</name>
+        <value>http://ambari-node2.example.com:8200/</value>
+        <description>APM Server 监控 URL</description>
+        <display-name>监控 APM Server</display-name>
+    </property>
+
+    <property>
+        <name>monitor_ambari_url</name>
+        <value>http://ambari-node1.example.com:8080/</value>
+        <description>Ambari 监控 URL</description>
+        <display-name>监控 Ambari</display-name>
+    </property>
+
+</configuration>

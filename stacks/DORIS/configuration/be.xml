@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>be_port</name>
+        <value>9060</value>
+        <description>BE 内部通信端口</description>
+        <display-name>BE 内部端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>webserver_port</name>
+        <value>18040</value>
+        <description>BE HTTP 端口（Web UI / metrics）</description>
+        <display-name>BE Web 端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>heartbeat_service_port</name>
+        <value>9050</value>
+        <description>BE 心跳端口（FE 通过此端口连接 BE）</description>
+        <display-name>BE 心跳端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>brpc_port</name>
+        <value>8060</value>
+        <description>BE BRPC 端口</description>
+        <display-name>BE BRPC 端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>priority_networks</name>
+        <value>192.0.2.0/24</value>
+        <description>BE 优先使用的网段</description>
+        <display-name>BE 优先网段</display-name>
+    </property>
+
+</configuration>

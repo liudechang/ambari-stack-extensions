@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>elasticsearch_hosts</name>
+        <value>http://ambari-node2.example.com:9200</value>
+        <description>输出目标 Elasticsearch 地址</description>
+        <display-name>Elasticsearch 地址</display-name>
+    </property>
+
+    <property>
+        <name>kibana_host</name>
+        <value>http://ambari-node2.example.com:5601</value>
+        <description>Kibana 地址（用于可选 dashboard 安装）</description>
+        <display-name>Kibana 地址</display-name>
+    </property>
+
+    <property>
+        <name>period</name>
+        <value>10s</value>
+        <description>系统指标采集周期</description>
+        <display-name>采集周期</display-name>
+    </property>
+
+    <property>
+        <name>stack_monitoring_host</name>
+        <value>ambari-node1.example.com</value>
+        <description>启用 Elastic Stack Monitoring 采集（xpack 模块）的主机</description>
+        <display-name>Stack Monitoring 主机</display-name>
+    </property>
+
+    <property>
+        <name>elasticsearch_username</name>
+        <value>beats_writer</value>
+        <description>Metricbeat 写入 Elasticsearch 的用户</description>
+        <display-name>Elasticsearch 用户</display-name>
+    </property>
+
+    <property>
+        <name>elasticsearch_password</name>
+        <value>CHANGE_ME</value>
+        <description>Metricbeat 写入 Elasticsearch 的密码</description>
+        <display-name>Elasticsearch 密码</display-name>
+        <value-attributes>
+            <type>password</type>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>monitoring_username</name>
+        <value>stack_monitor</value>
+        <description>Stack Monitoring 采集 ES/Kibana/Logstash 指标所用用户</description>
+        <display-name>监控采集用户</display-name>
+    </property>
+
+    <property>
+        <name>monitoring_password</name>
+        <value>CHANGE_ME</value>
+        <description>Stack Monitoring 采集用户的密码</description>
+        <display-name>监控采集密码</display-name>
+        <value-attributes>
+            <type>password</type>
+        </value-attributes>
+    </property>
+
+</configuration>

@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>doris_home</name>
+        <value>/data/doris/apache-doris-4.1.5-bin-x64</value>
+        <description>Doris 安装根目录（包含 fe 和 be 子目录）</description>
+        <display-name>Doris 安装目录</display-name>
+    </property>
+
+    <property>
+        <name>doris_user</name>
+        <value>root</value>
+        <description>运行 Doris 服务的用户</description>
+        <display-name>运行用户</display-name>
+    </property>
+
+    <property>
+        <name>fe_java_home</name>
+        <value>/usr/lib/jvm/java-17-openjdk</value>
+        <description>FE 使用的 JDK 17 路径（Doris 4.x 要求 JDK 17）</description>
+        <display-name>FE JDK 路径</display-name>
+    </property>
+
+    <property>
+        <name>fe_heap_size</name>
+        <value>2048</value>
+        <description>FE JVM 堆大小</description>
+        <display-name>FE 堆大小</display-name>
+        <value-attributes>
+            <type>int</type>
+            <unit>MB</unit>
+            <minimum>512</minimum>
+            <maximum>16384</maximum>
+            <increment-step>256</increment-step>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>be_mem_limit</name>
+        <value>2G</value>
+        <description>BE 进程内存上限（be.conf 的 mem_limit）</description>
+        <display-name>BE 内存上限</display-name>
+    </property>
+
+    <property>
+        <name>fe_meta_dir</name>
+        <value>/data/doris/fe-meta</value>
+        <description>FE 元数据目录</description>
+        <display-name>FE 元数据目录</display-name>
+    </property>
+
+    <property>
+        <name>fe_log_dir</name>
+        <value>/data/doris/log/fe</value>
+        <description>FE 日志目录</description>
+        <display-name>FE 日志目录</display-name>
+    </property>
+
+    <property>
+        <name>be_storage_root_path</name>
+        <value>/data/doris/be-storage</value>
+        <description>BE 数据存储目录</description>
+        <display-name>BE 数据目录</display-name>
+    </property>
+
+    <property>
+        <name>be_log_dir</name>
+        <value>/data/doris/log/be</value>
+        <description>BE 日志目录</description>
+        <display-name>BE 日志目录</display-name>
+    </property>
+
+</configuration>

@@ -1,0 +1,92 @@
+{
+  "name": "default",
+  "description": "Default theme for HEARTBEAT service",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "settings",
+            "display-name": "Settings",
+            "layout": {
+              "tab-columns": "2",
+              "tab-rows": "1",
+              "sections": [
+                {
+                  "name": "section-heartbeat",
+                  "display-name": "Heartbeat",
+                  "row-index": "0",
+                  "column-index": "0",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-heartbeat-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                },
+                {
+                  "name": "section-general",
+                  "display-name": "General",
+                  "row-index": "0",
+                  "column-index": "1",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-general-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "widgets": [
+      { "config": "heartbeat-site/elasticsearch_hosts", "widget": { "type": "text-field" } },
+      { "config": "heartbeat-site/kibana_host", "widget": { "type": "text-field" } },
+      { "config": "heartbeat-site/monitor_elasticsearch_url", "widget": { "type": "text-field" } },
+      { "config": "heartbeat-site/monitor_kibana_url", "widget": { "type": "text-field" } },
+      { "config": "heartbeat-site/monitor_logstash_url", "widget": { "type": "text-field" } },
+      { "config": "heartbeat-site/monitor_apm_url", "widget": { "type": "text-field" } },
+      { "config": "heartbeat-site/monitor_ambari_url", "widget": { "type": "text-field" } },
+      { "config": "heartbeat-env/heartbeat_home", "widget": { "type": "directory" } },
+      { "config": "heartbeat-env/run_as_user", "widget": { "type": "text-field" } },
+      { "config": "heartbeat-env/log_dir", "widget": { "type": "directory" } },
+      { "config": "heartbeat-env/pid_dir", "widget": { "type": "directory" } },
+      { "config": "heartbeat-env/data_dir", "widget": { "type": "directory" } }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        { "config": "heartbeat-site/elasticsearch_hosts", "subsection-name": "subsection-heartbeat-col1" },
+        { "config": "heartbeat-site/kibana_host", "subsection-name": "subsection-heartbeat-col1" },
+        { "config": "heartbeat-site/monitor_elasticsearch_url", "subsection-name": "subsection-heartbeat-col1" },
+        { "config": "heartbeat-site/monitor_kibana_url", "subsection-name": "subsection-heartbeat-col1" },
+        { "config": "heartbeat-site/monitor_logstash_url", "subsection-name": "subsection-heartbeat-col1" },
+        { "config": "heartbeat-site/monitor_apm_url", "subsection-name": "subsection-heartbeat-col1" },
+        { "config": "heartbeat-site/monitor_ambari_url", "subsection-name": "subsection-heartbeat-col1" },
+        { "config": "heartbeat-env/heartbeat_home", "subsection-name": "subsection-general-col1" },
+        { "config": "heartbeat-env/run_as_user", "subsection-name": "subsection-general-col1" },
+        { "config": "heartbeat-env/log_dir", "subsection-name": "subsection-general-col1" },
+        { "config": "heartbeat-env/pid_dir", "subsection-name": "subsection-general-col1" },
+        { "config": "heartbeat-env/data_dir", "subsection-name": "subsection-general-col1" }
+      ]
+    }
+  }
+}

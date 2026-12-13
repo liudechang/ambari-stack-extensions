@@ -1,0 +1,23 @@
+{
+  "name": "default",
+  "description": "Default quick links for ELASTIC_APM_SERVER",
+  "configuration": {
+    "links": [
+      {
+        "name": "apm_server_api",
+        "label": "APM Server API",
+        "component_name": "APM_SERVER",
+        "url": "%@://%@:%@/",
+        "requires_user_name": "false",
+        "port": {
+          "http_property": "listen_port",
+          "http_default_port": "8200",
+          "https_property": "listen_port",
+          "https_default_port": "8200",
+          "regex": "",
+          "site": "apm-server-site"
+        }
+      }
+    ]
+  }
+}

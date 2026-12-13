@@ -1,0 +1,23 @@
+{
+  "name": "default",
+  "description": "Default quick links for ROCKETMQ",
+  "configuration": {
+    "links": [
+      {
+        "name": "rocketmq_dashboard",
+        "label": "RocketMQ Dashboard",
+        "component_name": "ROCKETMQ_NAMESRV",
+        "url": "%@://%@:%@/",
+        "requires_user_name": "false",
+        "port": {
+          "http_property": "dashboard_port",
+          "http_default_port": "8081",
+          "https_property": "dashboard_port",
+          "https_default_port": "8081",
+          "regex": "",
+          "site": "rocketmq-env"
+        }
+      }
+    ]
+  }
+}

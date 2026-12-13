@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<metainfo>
+    <schemaVersion>2.0</schemaVersion>
+    <services>
+        <service>
+            <name>KYLIN</name>
+            <displayName>Kylin</displayName>
+            <comment>Apache Kylin 是分布式分析型数据仓库，提供 Hadoop/Spark 之上的 SQL 查询能力与亚秒级 OLAP 分析。</comment>
+            <version>5.0.5</version>
+            <components>
+
+                <component>
+                    <name>KYLIN_SERVER</name>
+                    <displayName>Kylin Server</displayName>
+                    <category>MASTER</category>
+                    <cardinality>1</cardinality>
+                    <commandScript>
+                        <script>scripts/kylin_server.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>1200</timeout>
+                    </commandScript>
+                    <logs>
+                        <log>
+                            <logId>kylin_server</logId>
+                            <primary>true</primary>
+                        </log>
+                    </logs>
+                </component>
+
+            </components>
+
+            <commandScript>
+                <script>scripts/service_check.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>300</timeout>
+            </commandScript>
+
+            <configuration-dependencies>
+                <config-type>kylin-env</config-type>
+                <config-type>kylin-properties</config-type>
+            </configuration-dependencies>
+
+            <quickLinksConfigurations>
+                <quickLinksConfiguration>
+                    <fileName>quicklinks.json</fileName>
+                    <default>true</default>
+                </quickLinksConfiguration>
+            </quickLinksConfigurations>
+
+            <themes>
+                <theme>
+                    <fileName>theme.json</fileName>
+                    <default>true</default>
+                </theme>
+            </themes>
+
+            <restartRequiredAfterChange>true</restartRequiredAfterChange>
+        </service>
+    </services>
+</metainfo>

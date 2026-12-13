@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>kylin_home</name>
+        <value>/data/kylin/apache-kylin-5.0.5-bin</value>
+        <description>Kylin 安装根目录（包含 bin/conf/server/spark）</description>
+        <display-name>Kylin 安装目录</display-name>
+    </property>
+
+    <property>
+        <name>kylin_user</name>
+        <value>root</value>
+        <description>运行 Kylin 服务的用户</description>
+        <display-name>运行用户</display-name>
+    </property>
+
+    <property>
+        <name>java_home</name>
+        <value>/usr/lib/jvm/java-1.8.0-openjdk</value>
+        <description>Kylin 使用的 JDK 路径（推荐 JDK 8）</description>
+        <display-name>JDK 路径</display-name>
+    </property>
+
+    <property>
+        <name>kylin_heap_size</name>
+        <value>2048</value>
+        <description>Kylin Server JVM 堆大小</description>
+        <display-name>Kylin 堆大小</display-name>
+        <value-attributes>
+            <type>int</type>
+            <unit>MB</unit>
+            <minimum>1024</minimum>
+            <maximum>16384</maximum>
+            <increment-step>512</increment-step>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>hadoop_conf_dir</name>
+        <value>/etc/hadoop/conf</value>
+        <description>Hadoop 配置目录</description>
+        <display-name>Hadoop 配置目录</display-name>
+    </property>
+
+</configuration>

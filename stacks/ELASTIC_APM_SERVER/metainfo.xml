@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<metainfo>
+    <schemaVersion>2.0</schemaVersion>
+    <services>
+        <service>
+            <name>ELASTIC_APM_SERVER</name>
+            <displayName>Elastic APM Server</displayName>
+            <comment>Elastic APM Server 接收应用性能监控数据（traces/metrics/logs），写入 Elasticsearch 并提供给 Kibana Observability 的 APM 应用分析。</comment>
+            <version>9.2.3</version>
+            <components>
+
+                <component>
+                    <name>APM_SERVER</name>
+                    <displayName>APM Server</displayName>
+                    <category>MASTER</category>
+                    <cardinality>1</cardinality>
+                    <commandScript>
+                        <script>scripts/apm_server.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>1200</timeout>
+                    </commandScript>
+                    <logs>
+                        <log>
+                            <logId>apm_server</logId>
+                            <primary>true</primary>
+                        </log>
+                    </logs>
+                </component>
+
+            </components>
+
+            <commandScript>
+                <script>scripts/service_check.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>300</timeout>
+            </commandScript>
+
+            <configuration-dependencies>
+                <config-type>apm-server-env</config-type>
+                <config-type>apm-server-site</config-type>
+            </configuration-dependencies>
+
+            <quickLinksConfigurations>
+                <quickLinksConfiguration>
+                    <fileName>quicklinks.json</fileName>
+                    <default>true</default>
+                </quickLinksConfiguration>
+            </quickLinksConfigurations>
+
+            <themes>
+                <theme>
+                    <fileName>theme.json</fileName>
+                    <default>true</default>
+                </theme>
+            </themes>
+
+            <restartRequiredAfterChange>true</restartRequiredAfterChange>
+        </service>
+    </services>
+</metainfo>

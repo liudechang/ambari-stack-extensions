@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<metainfo>
+    <schemaVersion>2.0</schemaVersion>
+    <services>
+        <service>
+            <name>METRICBEAT</name>
+            <displayName>Metricbeat</displayName>
+            <comment>Metricbeat 是 Elastic 的轻量指标采集器，将主机 CPU/内存/磁盘/网络等系统指标写入 Elasticsearch，供 Kibana Observability 的 Infrastructure/Hosts 分析。</comment>
+            <version>9.2.3</version>
+            <components>
+
+                <component>
+                    <name>METRICBEAT</name>
+                    <displayName>Metricbeat</displayName>
+                    <category>SLAVE</category>
+                    <cardinality>ALL</cardinality>
+                    <commandScript>
+                        <script>scripts/metricbeat.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>600</timeout>
+                    </commandScript>
+                    <logs>
+                        <log>
+                            <logId>metricbeat</logId>
+                            <primary>true</primary>
+                        </log>
+                    </logs>
+                </component>
+
+            </components>
+
+            <commandScript>
+                <script>scripts/service_check.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>300</timeout>
+            </commandScript>
+
+            <configuration-dependencies>
+                <config-type>metricbeat-env</config-type>
+                <config-type>metricbeat-site</config-type>
+            </configuration-dependencies>
+
+            <themes>
+                <theme>
+                    <fileName>theme.json</fileName>
+                    <default>true</default>
+                </theme>
+            </themes>
+
+            <restartRequiredAfterChange>true</restartRequiredAfterChange>
+        </service>
+    </services>
+</metainfo>

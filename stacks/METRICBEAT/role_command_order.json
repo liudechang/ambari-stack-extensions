@@ -1,0 +1,5 @@
+{
+  "general_deps": {
+    "METRICBEAT_SERVICE_CHECK-SERVICE_CHECK": ["METRICBEAT-START"]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "default",
+  "description": "Default quick links for LOGSTASH",
+  "configuration": {
+    "links": [
+      {
+        "name": "logstash_api",
+        "label": "Logstash API",
+        "component_name": "LOGSTASH_SERVER",
+        "url": "%@://%@:%@/",
+        "requires_user_name": "false",
+        "port": {
+          "http_property": "api_port",
+          "http_default_port": "9600",
+          "https_property": "api_port",
+          "https_default_port": "9600",
+          "regex": "",
+          "site": "logstash-site"
+        }
+      }
+    ]
+  }
+}

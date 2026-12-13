@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>listen_host</name>
+        <value>0.0.0.0</value>
+        <description>APM Server 监听地址</description>
+        <display-name>监听地址</display-name>
+    </property>
+
+    <property>
+        <name>listen_port</name>
+        <value>8200</value>
+        <description>APM intake 端口（Agent 上报地址）</description>
+        <display-name>APM 端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>elasticsearch_hosts</name>
+        <value>http://ambari-node2.example.com:9200</value>
+        <description>输出目标 Elasticsearch 地址</description>
+        <display-name>Elasticsearch 地址</display-name>
+    </property>
+
+    <property>
+        <name>kibana_host</name>
+        <value>http://ambari-node2.example.com:5601</value>
+        <description>Kibana 地址（APM 集成与 UI 跳转）</description>
+        <display-name>Kibana 地址</display-name>
+    </property>
+
+    <property>
+        <name>elasticsearch_username</name>
+        <value>apm_system</value>
+        <description>APM Server 写入 Elasticsearch 的内置用户</description>
+        <display-name>Elasticsearch 用户</display-name>
+    </property>
+
+    <property>
+        <name>elasticsearch_password</name>
+        <value>CHANGE_ME</value>
+        <description>APM Server 写入 Elasticsearch 的密码</description>
+        <display-name>Elasticsearch 密码</display-name>
+        <value-attributes>
+            <type>password</type>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>kibana_username</name>
+        <value>kibana_system</value>
+        <description>APM Server 连接 Kibana 的用户</description>
+        <display-name>Kibana 用户</display-name>
+    </property>
+
+    <property>
+        <name>kibana_password</name>
+        <value>CHANGE_ME</value>
+        <description>APM Server 连接 Kibana 的密码</description>
+        <display-name>Kibana 密码</display-name>
+        <value-attributes>
+            <type>password</type>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>secret_token</name>
+        <value></value>
+        <description>APM Agent 认证 token（留空表示不启用认证）</description>
+        <display-name>Secret Token</display-name>
+    </property>
+
+</configuration>

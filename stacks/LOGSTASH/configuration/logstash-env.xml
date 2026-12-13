@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>logstash_home</name>
+        <value>/data/logstash/logstash-9.2.3</value>
+        <description>Logstash 安装根目录（包含 bin/config/lib）</description>
+        <display-name>Logstash 安装目录</display-name>
+    </property>
+
+    <property>
+        <name>logstash_user</name>
+        <value>logstash</value>
+        <description>运行 Logstash 的系统用户</description>
+        <display-name>运行用户</display-name>
+    </property>
+
+    <property>
+        <name>heap_size</name>
+        <value>512</value>
+        <description>JVM 堆大小（-Xms/-Xmx）</description>
+        <display-name>JVM 堆大小</display-name>
+        <value-attributes>
+            <type>int</type>
+            <unit>MB</unit>
+            <minimum>256</minimum>
+            <maximum>4096</maximum>
+            <increment-step>128</increment-step>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>data_dir</name>
+        <value>/data/logstash/data</value>
+        <description>Logstash 数据目录（path.data）</description>
+        <display-name>数据目录</display-name>
+    </property>
+
+    <property>
+        <name>log_dir</name>
+        <value>/data/logstash/logs</value>
+        <description>日志目录</description>
+        <display-name>日志目录</display-name>
+    </property>
+
+    <property>
+        <name>pid_dir</name>
+        <value>/data/logstash/run</value>
+        <description>PID 文件目录</description>
+        <display-name>PID 目录</display-name>
+    </property>
+
+</configuration>

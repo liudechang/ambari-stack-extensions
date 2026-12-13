@@ -1,0 +1,168 @@
+{
+  "layouts": [
+    {
+      "layout_name": "default_rocketmq_dashboard",
+      "display_name": "Standard RocketMQ Dashboard",
+      "section_name": "ROCKETMQ_SUMMARY",
+      "widgetLayoutInfo": [
+        {
+          "widget_name": "RocketMQ NameServer CPU Usage",
+          "description": "CPU usage of the host running the RocketMQ NameServer.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            { "name": "cpu_user", "metric_path": "metrics/cpu/cpu_user", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_NAMESRV" },
+            { "name": "cpu_system", "metric_path": "metrics/cpu/cpu_system", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_NAMESRV" }
+          ],
+          "values": [
+            { "name": "User", "value": "${cpu_user}" },
+            { "name": "System", "value": "${cpu_system}" }
+          ],
+          "properties": { "graph_type": "LINE", "time_range": "1", "display_unit": "%" }
+        },
+        {
+          "widget_name": "RocketMQ NameServer Memory Usage",
+          "description": "Memory usage of the host running the RocketMQ NameServer.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            { "name": "mem_total", "metric_path": "metrics/memory/mem_total", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_NAMESRV" },
+            { "name": "mem_free", "metric_path": "metrics/memory/mem_free", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_NAMESRV" }
+          ],
+          "values": [
+            { "name": "Total", "value": "${mem_total/1048576}" },
+            { "name": "Free", "value": "${mem_free/1048576}" }
+          ],
+          "properties": { "graph_type": "LINE", "time_range": "1", "display_unit": "GB" }
+        },
+        {
+          "widget_name": "RocketMQ Broker CPU Usage",
+          "description": "CPU usage of the host running the RocketMQ Broker.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            { "name": "cpu_user", "metric_path": "metrics/cpu/cpu_user", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_BROKER" },
+            { "name": "cpu_system", "metric_path": "metrics/cpu/cpu_system", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_BROKER" }
+          ],
+          "values": [
+            { "name": "User", "value": "${cpu_user}" },
+            { "name": "System", "value": "${cpu_system}" }
+          ],
+          "properties": { "graph_type": "LINE", "time_range": "1", "display_unit": "%" }
+        },
+        {
+          "widget_name": "RocketMQ Broker Memory Usage",
+          "description": "Memory usage of the host running the RocketMQ Broker.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            { "name": "mem_total", "metric_path": "metrics/memory/mem_total", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_BROKER" },
+            { "name": "mem_free", "metric_path": "metrics/memory/mem_free", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_BROKER" }
+          ],
+          "values": [
+            { "name": "Total", "value": "${mem_total/1048576}" },
+            { "name": "Free", "value": "${mem_free/1048576}" }
+          ],
+          "properties": { "graph_type": "LINE", "time_range": "1", "display_unit": "GB" }
+        },
+        {
+          "widget_name": "RocketMQ Broker Disk Usage",
+          "description": "Disk usage of the host running the RocketMQ Broker.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            { "name": "disk_total", "metric_path": "metrics/disk/disk_total", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_BROKER" },
+            { "name": "disk_free", "metric_path": "metrics/disk/disk_free", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_BROKER" }
+          ],
+          "values": [
+            { "name": "Total", "value": "${disk_total/1048576}" },
+            { "name": "Free", "value": "${disk_free/1048576}" }
+          ],
+          "properties": { "graph_type": "LINE", "time_range": "1", "display_unit": "GB" }
+        },
+        {
+          "widget_name": "RocketMQ Broker Network I/O",
+          "description": "Network traffic of the host running the RocketMQ Broker.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            { "name": "bytes_in", "metric_path": "metrics/network/bytes_in", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_BROKER" },
+            { "name": "bytes_out", "metric_path": "metrics/network/bytes_out", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_BROKER" }
+          ],
+          "values": [
+            { "name": "In", "value": "${bytes_in/1024}" },
+            { "name": "Out", "value": "${bytes_out/1024}" }
+          ],
+          "properties": { "graph_type": "LINE", "time_range": "1", "display_unit": "KB" }
+        }
+      ]
+    },
+    {
+      "layout_name": "default_rocketmq_heatmap",
+      "display_name": "Standard RocketMQ Heatmap",
+      "section_name": "ROCKETMQ_HEATMAPS",
+      "widgetLayoutInfo": [
+        {
+          "widget_name": "RocketMQ NameServer CPU User",
+          "default_section_name": "ROCKETMQ_HEATMAPS",
+          "description": "CPU user usage of the NameServer host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            { "name": "cpu_user", "metric_path": "metrics/cpu/cpu_user", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_NAMESRV" }
+          ],
+          "values": [ { "name": "NameServer CPU User", "value": "${cpu_user}" } ],
+          "properties": { "display_unit": "%", "max_limit": "100" }
+        },
+        {
+          "widget_name": "RocketMQ Broker CPU User",
+          "default_section_name": "ROCKETMQ_HEATMAPS",
+          "description": "CPU user usage of the Broker host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            { "name": "cpu_user", "metric_path": "metrics/cpu/cpu_user", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_BROKER" }
+          ],
+          "values": [ { "name": "Broker CPU User", "value": "${cpu_user}" } ],
+          "properties": { "display_unit": "%", "max_limit": "100" }
+        },
+        {
+          "widget_name": "RocketMQ Broker Memory Free",
+          "default_section_name": "ROCKETMQ_HEATMAPS",
+          "description": "Free memory of the Broker host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            { "name": "mem_free", "metric_path": "metrics/memory/mem_free", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_BROKER" }
+          ],
+          "values": [ { "name": "Broker Memory Free", "value": "${mem_free/1048576}" } ],
+          "properties": { "display_unit": "GB", "max_limit": "32" }
+        },
+        {
+          "widget_name": "RocketMQ Broker Disk Free",
+          "default_section_name": "ROCKETMQ_HEATMAPS",
+          "description": "Free disk of the Broker host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            { "name": "disk_free", "metric_path": "metrics/disk/disk_free", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_BROKER" }
+          ],
+          "values": [ { "name": "Broker Disk Free", "value": "${disk_free/1048576}" } ],
+          "properties": { "display_unit": "GB", "max_limit": "200" }
+        },
+        {
+          "widget_name": "RocketMQ Broker Network In",
+          "default_section_name": "ROCKETMQ_HEATMAPS",
+          "description": "Network in of the Broker host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            { "name": "bytes_in", "metric_path": "metrics/network/bytes_in", "service_name": "ROCKETMQ", "component_name": "ROCKETMQ_BROKER" }
+          ],
+          "values": [ { "name": "Broker Network In", "value": "${bytes_in/1024}" } ],
+          "properties": { "display_unit": "KB", "max_limit": "100000" }
+        }
+      ]
+    }
+  ]
+}

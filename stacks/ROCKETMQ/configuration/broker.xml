@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>broker_cluster_name</name>
+        <value>DefaultCluster</value>
+        <description>Broker 所属集群名称</description>
+        <display-name>集群名称</display-name>
+    </property>
+
+    <property>
+        <name>broker_name</name>
+        <value>broker-a</value>
+        <description>Broker 名称（同一集群内唯一）</description>
+        <display-name>Broker 名称</display-name>
+    </property>
+
+    <property>
+        <name>broker_id</name>
+        <value>0</value>
+        <description>Broker ID（0 表示 Master）</description>
+        <display-name>Broker ID</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>0</minimum>
+            <maximum>1</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>listen_port</name>
+        <value>10911</value>
+        <description>Broker 主监听端口（客户端与 NameServer 通信）</description>
+        <display-name>Broker 监听端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>namesrv_addr</name>
+        <value></value>
+        <description>NameServer 地址（host:port，多个用分号分隔）；留空则自动使用集群中 NameServer 组件所在主机的 9876 端口</description>
+        <display-name>NameServer 地址</display-name>
+    </property>
+
+    <property>
+        <name>broker_ip1</name>
+        <value></value>
+        <description>Broker 对外注册的 IP（供客户端连接）；留空则自动使用本机主机名解析出的 IPv4 地址</description>
+        <display-name>Broker 对外 IP</display-name>
+    </property>
+
+    <property>
+        <name>store_path</name>
+        <value>/data/rocketmq/store</value>
+        <description>消息存储根目录</description>
+        <display-name>消息存储目录</display-name>
+    </property>
+
+    <property>
+        <name>broker_role</name>
+        <value>ASYNC_MASTER</value>
+        <description>Broker 角色（ASYNC_MASTER / SYNC_MASTER / SLAVE）</description>
+        <display-name>Broker 角色</display-name>
+    </property>
+
+    <property>
+        <name>flush_disk_type</name>
+        <value>ASYNC_FLUSH</value>
+        <description>刷盘方式（ASYNC_FLUSH 异步刷盘 / SYNC_FLUSH 同步刷盘）</description>
+        <display-name>刷盘方式</display-name>
+    </property>
+
+    <property>
+        <name>file_reserved_time</name>
+        <value>48</value>
+        <description>消息文件保留时间（小时）</description>
+        <display-name>文件保留时间</display-name>
+        <value-attributes>
+            <type>int</type>
+            <unit>hours</unit>
+            <minimum>1</minimum>
+            <maximum>720</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>delete_when</name>
+        <value>04</value>
+        <description>过期消息文件删除时间（小时，0-23）</description>
+        <display-name>删除时间</display-name>
+    </property>
+
+</configuration>

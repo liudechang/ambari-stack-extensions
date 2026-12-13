@@ -1,0 +1,6 @@
+{
+  "general_deps": {
+    "DORIS_BE-START": ["DORIS_FE-START"],
+    "DORIS_SERVICE_CHECK-SERVICE_CHECK": ["DORIS_FE-START", "DORIS_BE-START"]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "default",
+  "description": "Default quick links for KIBANA",
+  "configuration": {
+    "links": [
+      {
+        "name": "kibana_web_ui",
+        "label": "Kibana Web UI",
+        "component_name": "KIBANA_SERVER",
+        "url": "%@://%@:%@/",
+        "requires_user_name": "false",
+        "port": {
+          "http_property": "server_port",
+          "http_default_port": "5601",
+          "https_property": "server_port",
+          "https_default_port": "5601",
+          "regex": "",
+          "site": "kibana-site"
+        }
+      }
+    ]
+  }
+}

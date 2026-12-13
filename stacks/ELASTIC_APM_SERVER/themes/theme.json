@@ -1,0 +1,86 @@
+{
+  "name": "default",
+  "description": "Default theme for ELASTIC_APM_SERVER service",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "settings",
+            "display-name": "Settings",
+            "layout": {
+              "tab-columns": "2",
+              "tab-rows": "1",
+              "sections": [
+                {
+                  "name": "section-apm",
+                  "display-name": "APM Server",
+                  "row-index": "0",
+                  "column-index": "0",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-apm-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                },
+                {
+                  "name": "section-general",
+                  "display-name": "General",
+                  "row-index": "0",
+                  "column-index": "1",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-general-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "widgets": [
+      { "config": "apm-server-site/listen_host", "widget": { "type": "text-field" } },
+      { "config": "apm-server-site/listen_port", "widget": { "type": "text-field" } },
+      { "config": "apm-server-site/elasticsearch_hosts", "widget": { "type": "text-field" } },
+      { "config": "apm-server-site/kibana_host", "widget": { "type": "text-field" } },
+      { "config": "apm-server-site/secret_token", "widget": { "type": "text-field" } },
+      { "config": "apm-server-env/apm_server_home", "widget": { "type": "directory" } },
+      { "config": "apm-server-env/apm_server_user", "widget": { "type": "text-field" } },
+      { "config": "apm-server-env/log_dir", "widget": { "type": "directory" } },
+      { "config": "apm-server-env/pid_dir", "widget": { "type": "directory" } }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        { "config": "apm-server-site/listen_host", "subsection-name": "subsection-apm-col1" },
+        { "config": "apm-server-site/listen_port", "subsection-name": "subsection-apm-col1" },
+        { "config": "apm-server-site/elasticsearch_hosts", "subsection-name": "subsection-apm-col1" },
+        { "config": "apm-server-site/kibana_host", "subsection-name": "subsection-apm-col1" },
+        { "config": "apm-server-site/secret_token", "subsection-name": "subsection-apm-col1" },
+        { "config": "apm-server-env/apm_server_home", "subsection-name": "subsection-general-col1" },
+        { "config": "apm-server-env/apm_server_user", "subsection-name": "subsection-general-col1" },
+        { "config": "apm-server-env/log_dir", "subsection-name": "subsection-general-col1" },
+        { "config": "apm-server-env/pid_dir", "subsection-name": "subsection-general-col1" }
+      ]
+    }
+  }
+}

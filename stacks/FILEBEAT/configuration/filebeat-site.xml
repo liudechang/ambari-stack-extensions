@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>logstash_hosts</name>
+        <value>ambari-node3.example.com:5044</value>
+        <description>Logstash Beats 输入地址（逗号分隔多个）</description>
+        <display-name>Logstash 地址</display-name>
+    </property>
+
+    <property>
+        <name>log_paths</name>
+        <value>/var/log/ambari-agent/ambari-agent.log,/var/log/ambari-server/ambari-server.out,/var/log/hadoop-hdfs/*.log,/var/log/hadoop-yarn/*.log,/var/log/hbase/*.log</value>
+        <description>采集的日志文件路径（逗号分隔，支持 glob）</description>
+        <display-name>日志路径</display-name>
+    </property>
+
+</configuration>

@@ -1,0 +1,277 @@
+{
+  "name": "default",
+  "description": "Default theme for DORIS service",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "settings",
+            "display-name": "Settings",
+            "layout": {
+              "tab-columns": "2",
+              "tab-rows": "2",
+              "sections": [
+                {
+                  "name": "section-fe",
+                  "display-name": "Doris Frontend",
+                  "row-index": "0",
+                  "column-index": "0",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-fe-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                },
+                {
+                  "name": "section-be",
+                  "display-name": "Doris Backend",
+                  "row-index": "0",
+                  "column-index": "1",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-be-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                },
+                {
+                  "name": "section-general",
+                  "display-name": "General",
+                  "row-index": "1",
+                  "column-index": "0",
+                  "row-span": "1",
+                  "column-span": "2",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-general-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "widgets": [
+      {
+        "config": "fe/http_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "fe/query_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "fe/rpc_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "fe/edit_log_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "fe/priority_networks",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "doris-env/fe_java_home",
+        "widget": {
+          "type": "directory"
+        }
+      },
+      {
+        "config": "doris-env/fe_heap_size",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "doris-env/fe_meta_dir",
+        "widget": {
+          "type": "directory"
+        }
+      },
+      {
+        "config": "doris-env/fe_log_dir",
+        "widget": {
+          "type": "directory"
+        }
+      },
+      {
+        "config": "be/be_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "be/webserver_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "be/heartbeat_service_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "be/brpc_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "be/priority_networks",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "doris-env/be_mem_limit",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "doris-env/be_storage_root_path",
+        "widget": {
+          "type": "directory"
+        }
+      },
+      {
+        "config": "doris-env/be_log_dir",
+        "widget": {
+          "type": "directory"
+        }
+      },
+      {
+        "config": "doris-env/doris_home",
+        "widget": {
+          "type": "directory"
+        }
+      },
+      {
+        "config": "doris-env/doris_user",
+        "widget": {
+          "type": "text-field"
+        }
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "fe/http_port",
+          "subsection-name": "subsection-fe-col1"
+        },
+        {
+          "config": "fe/query_port",
+          "subsection-name": "subsection-fe-col1"
+        },
+        {
+          "config": "fe/rpc_port",
+          "subsection-name": "subsection-fe-col1"
+        },
+        {
+          "config": "fe/edit_log_port",
+          "subsection-name": "subsection-fe-col1"
+        },
+        {
+          "config": "fe/priority_networks",
+          "subsection-name": "subsection-fe-col1"
+        },
+        {
+          "config": "doris-env/fe_java_home",
+          "subsection-name": "subsection-fe-col1"
+        },
+        {
+          "config": "doris-env/fe_heap_size",
+          "subsection-name": "subsection-fe-col1"
+        },
+        {
+          "config": "doris-env/fe_meta_dir",
+          "subsection-name": "subsection-fe-col1"
+        },
+        {
+          "config": "doris-env/fe_log_dir",
+          "subsection-name": "subsection-fe-col1"
+        },
+        {
+          "config": "be/be_port",
+          "subsection-name": "subsection-be-col1"
+        },
+        {
+          "config": "be/webserver_port",
+          "subsection-name": "subsection-be-col1"
+        },
+        {
+          "config": "be/heartbeat_service_port",
+          "subsection-name": "subsection-be-col1"
+        },
+        {
+          "config": "be/brpc_port",
+          "subsection-name": "subsection-be-col1"
+        },
+        {
+          "config": "be/priority_networks",
+          "subsection-name": "subsection-be-col1"
+        },
+        {
+          "config": "doris-env/be_mem_limit",
+          "subsection-name": "subsection-be-col1"
+        },
+        {
+          "config": "doris-env/be_storage_root_path",
+          "subsection-name": "subsection-be-col1"
+        },
+        {
+          "config": "doris-env/be_log_dir",
+          "subsection-name": "subsection-be-col1"
+        },
+        {
+          "config": "doris-env/doris_home",
+          "subsection-name": "subsection-general-col1"
+        },
+        {
+          "config": "doris-env/doris_user",
+          "subsection-name": "subsection-general-col1"
+        }
+      ]
+    }
+  }
+}

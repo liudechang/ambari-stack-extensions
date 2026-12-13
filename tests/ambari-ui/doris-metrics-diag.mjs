@@ -1,0 +1,37 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const AMBARI = 'http://192.0.2.11:8080';
+const PROFILE = 'C:/Users/Administrator/AppData/Local/Temp/chrome-ambari-mdiag';
+const basic = 'Basic ' + Buffer.from('admin:CHANGE_ME').toString('base64');
+const login = await fetch(AMBARI + '/api/v1/login', { method: 'POST', headers: { Authorization: basic } });
+const sessionCookie = login.headers.getSetCookie().map(c => c.split(';')[0]).find(c => c.toUpperCase().startsWith('AMBARISESSIONID'));
+const [cName, cValue] = sessionCookie.split('=');
+fs.rmSync(PROFILE, { recursive: true, force: true });
+const chrome = spawn(CHROME, ['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=9230','--user-data-dir='+PROFILE,'--window-size=1600,1600','about:blank'], { stdio: 'ignore' });
+const wait = ms => new Promise(r => setTimeout(r, ms));
+for (let i=0;i<40;i++){ try { await fetch('http://127.0.0.1:9230/json/version'); break; } catch { await wait(500); } }
+const tab = await (await fetch('http://127.0.0.1:9230/json/new?about:blank',{method:'PUT'})).json();
+const ws = new WebSocket(tab.webSocketDebuggerUrl);
+await new Promise((res,rej)=>{ws.onopen=res;ws.onerror=rej;});
+let seq=0; const pending=new Map(); const reqs=[];
+ws.onmessage=ev=>{const m=JSON.parse(ev.data); if(m.id&&pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id);} if(m.method==='Network.requestWillBeSent'){const u=m.params.request.url; if(u.includes('widget')||u.includes('metrics')) reqs.push(u);}};
+const send=(method,params={})=>{const id=++seq;return new Promise(res=>{pending.set(id,res);ws.send(JSON.stringify({id,method,params}));});};
+const evalJs=async expr=>{const r=await send('Runtime.evaluate',{expression:expr,returnByValue:true,awaitPromise:true}); if(r.result?.exceptionDetails) return 'EXC: '+r.result.exceptionDetails.exception?.description; return r.result?.result?.value;};
+await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
+await send('Network.setCookie',{name:cName,value:cValue,domain:'192.0.2.11',path:'/'});
+await send('Page.navigate',{url:AMBARI+'/'});
+await wait(45000);
+await evalJs("App.router.transitionTo('main.services.service.metrics', App.Service.find('DORIS')); 'ok'");
+await wait(35000);
+console.log('serviceHasMetrics:', await evalJs('(()=>{var c=App.router.get("mainServiceInfoMetricsController"); return c?c.get("serviceHasMetrics")+" widgets="+((c.get("widgets")||[]).length)+" enhanced="+c.get("isServiceWithEnhancedWidgets")+" loaded="+c.get("isWidgetsLoaded"):"no ctrl"})()'));
+console.log('WidgetLayout.find:', await evalJs('App.WidgetLayout.find().map(l=>l.get("section_name")+":"+l.get("layout_name")).join(",")'));
+console.log('active layout:', await evalJs('(()=>{var c=App.router.get("mainServiceInfoMetricsController"); try{return JSON.stringify(c.get("activeWidgetLayout")).slice(0,400)}catch(e){return "err"}})()'));
+console.log('--- widget/metrics requests ---');
+console.log(reqs.slice(-15).join('\n'));
+const text = await evalJs('document.body.innerText')||'';
+console.log('=== TEXT ===');
+console.log(text.slice(0,1200));
+const s = await send('Page.captureScreenshot',{format:'png'});
+if (s.result?.data) { fs.writeFileSync('test/screenshots/doris-metrics2.png', Buffer.from(s.result.data,'base64')); console.log('shot saved'); }
+ws.close(); chrome.kill(); process.exit(0);

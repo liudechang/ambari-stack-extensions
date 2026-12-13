@@ -1,0 +1,131 @@
+{
+  "name": "default",
+  "description": "Default theme for ROCKETMQ service",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "settings",
+            "display-name": "Settings",
+            "layout": {
+              "tab-columns": "2",
+              "tab-rows": "2",
+              "sections": [
+                {
+                  "name": "section-namesrv",
+                  "display-name": "RocketMQ NameServer",
+                  "row-index": "0",
+                  "column-index": "0",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-namesrv-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                },
+                {
+                  "name": "section-broker",
+                  "display-name": "RocketMQ Broker",
+                  "row-index": "0",
+                  "column-index": "1",
+                  "row-span": "2",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-broker-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                },
+                {
+                  "name": "section-general",
+                  "display-name": "General",
+                  "row-index": "1",
+                  "column-index": "0",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-general-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "widgets": [
+      { "config": "namesrv/listen_port", "widget": { "type": "text-field" } },
+      { "config": "broker/broker_cluster_name", "widget": { "type": "text-field" } },
+      { "config": "broker/broker_name", "widget": { "type": "text-field" } },
+      { "config": "broker/broker_id", "widget": { "type": "text-field" } },
+      { "config": "broker/listen_port", "widget": { "type": "text-field" } },
+      { "config": "broker/namesrv_addr", "widget": { "type": "text-field" } },
+      { "config": "broker/broker_ip1", "widget": { "type": "text-field" } },
+      { "config": "broker/store_path", "widget": { "type": "directory" } },
+      { "config": "broker/broker_role", "widget": { "type": "text-field" } },
+      { "config": "broker/flush_disk_type", "widget": { "type": "text-field" } },
+      { "config": "broker/file_reserved_time", "widget": { "type": "text-field" } },
+      { "config": "broker/delete_when", "widget": { "type": "text-field" } },
+      { "config": "rocketmq-env/rocketmq_home", "widget": { "type": "directory" } },
+      { "config": "rocketmq-env/rocketmq_user", "widget": { "type": "text-field" } },
+      { "config": "rocketmq-env/java_home", "widget": { "type": "directory" } },
+      { "config": "rocketmq-env/namesrv_heap_size", "widget": { "type": "text-field" } },
+      { "config": "rocketmq-env/broker_heap_size", "widget": { "type": "text-field" } },
+      { "config": "rocketmq-env/log_dir", "widget": { "type": "directory" } },
+      { "config": "rocketmq-env/dashboard_enabled", "widget": { "type": "text-field" } },
+      { "config": "rocketmq-env/dashboard_home", "widget": { "type": "directory" } },
+      { "config": "rocketmq-env/dashboard_port", "widget": { "type": "text-field" } },
+      { "config": "rocketmq-env/dashboard_heap_size", "widget": { "type": "text-field" } }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        { "config": "namesrv/listen_port", "subsection-name": "subsection-namesrv-col1" },
+        { "config": "broker/broker_cluster_name", "subsection-name": "subsection-broker-col1" },
+        { "config": "broker/broker_name", "subsection-name": "subsection-broker-col1" },
+        { "config": "broker/broker_id", "subsection-name": "subsection-broker-col1" },
+        { "config": "broker/listen_port", "subsection-name": "subsection-broker-col1" },
+        { "config": "broker/namesrv_addr", "subsection-name": "subsection-broker-col1" },
+        { "config": "broker/broker_ip1", "subsection-name": "subsection-broker-col1" },
+        { "config": "broker/store_path", "subsection-name": "subsection-broker-col1" },
+        { "config": "broker/broker_role", "subsection-name": "subsection-broker-col1" },
+        { "config": "broker/flush_disk_type", "subsection-name": "subsection-broker-col1" },
+        { "config": "broker/file_reserved_time", "subsection-name": "subsection-broker-col1" },
+        { "config": "broker/delete_when", "subsection-name": "subsection-broker-col1" },
+        { "config": "rocketmq-env/rocketmq_home", "subsection-name": "subsection-general-col1" },
+        { "config": "rocketmq-env/rocketmq_user", "subsection-name": "subsection-general-col1" },
+        { "config": "rocketmq-env/java_home", "subsection-name": "subsection-general-col1" },
+        { "config": "rocketmq-env/namesrv_heap_size", "subsection-name": "subsection-general-col1" },
+        { "config": "rocketmq-env/broker_heap_size", "subsection-name": "subsection-general-col1" },
+        { "config": "rocketmq-env/log_dir", "subsection-name": "subsection-general-col1" },
+        { "config": "rocketmq-env/dashboard_enabled", "subsection-name": "subsection-general-col1" },
+        { "config": "rocketmq-env/dashboard_home", "subsection-name": "subsection-general-col1" },
+        { "config": "rocketmq-env/dashboard_port", "subsection-name": "subsection-general-col1" },
+        { "config": "rocketmq-env/dashboard_heap_size", "subsection-name": "subsection-general-col1" }
+      ]
+    }
+  }
+}

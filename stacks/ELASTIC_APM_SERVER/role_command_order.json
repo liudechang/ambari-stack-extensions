@@ -1,0 +1,5 @@
+{
+  "general_deps": {
+    "ELASTIC_APM_SERVER_SERVICE_CHECK-SERVICE_CHECK": ["APM_SERVER-START"]
+  }
+}

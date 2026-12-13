@@ -1,0 +1,283 @@
+{
+  "layouts": [
+    {
+      "layout_name": "default_elastic_apm_server_dashboard",
+      "display_name": "Standard APM Server Dashboard",
+      "section_name": "ELASTIC_APM_SERVER_SUMMARY",
+      "widgetLayoutInfo": [
+        {
+          "widget_name": "APM Server CPU Usage",
+          "description": "CPU usage of the host running APM Server.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "cpu_user",
+              "metric_path": "metrics/cpu/cpu_user",
+              "service_name": "ELASTIC_APM_SERVER",
+              "component_name": "APM_SERVER"
+            },
+            {
+              "name": "cpu_system",
+              "metric_path": "metrics/cpu/cpu_system",
+              "service_name": "ELASTIC_APM_SERVER",
+              "component_name": "APM_SERVER"
+            }
+          ],
+          "values": [
+            {
+              "name": "User",
+              "value": "${cpu_user}"
+            },
+            {
+              "name": "System",
+              "value": "${cpu_system}"
+            }
+          ],
+          "properties": {
+            "graph_type": "LINE",
+            "time_range": "1",
+            "display_unit": "%"
+          }
+        },
+        {
+          "widget_name": "APM Server Memory Usage",
+          "description": "Memory usage of the host running APM Server.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "mem_total",
+              "metric_path": "metrics/memory/mem_total",
+              "service_name": "ELASTIC_APM_SERVER",
+              "component_name": "APM_SERVER"
+            },
+            {
+              "name": "mem_free",
+              "metric_path": "metrics/memory/mem_free",
+              "service_name": "ELASTIC_APM_SERVER",
+              "component_name": "APM_SERVER"
+            }
+          ],
+          "values": [
+            {
+              "name": "Total",
+              "value": "${mem_total/1048576}"
+            },
+            {
+              "name": "Free",
+              "value": "${mem_free/1048576}"
+            }
+          ],
+          "properties": {
+            "graph_type": "LINE",
+            "time_range": "1",
+            "display_unit": "GB"
+          }
+        },
+        {
+          "widget_name": "APM Server Disk Usage",
+          "description": "Disk usage of the host running APM Server.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "disk_total",
+              "metric_path": "metrics/disk/disk_total",
+              "service_name": "ELASTIC_APM_SERVER",
+              "component_name": "APM_SERVER"
+            },
+            {
+              "name": "disk_free",
+              "metric_path": "metrics/disk/disk_free",
+              "service_name": "ELASTIC_APM_SERVER",
+              "component_name": "APM_SERVER"
+            }
+          ],
+          "values": [
+            {
+              "name": "Total",
+              "value": "${disk_total/1048576}"
+            },
+            {
+              "name": "Free",
+              "value": "${disk_free/1048576}"
+            }
+          ],
+          "properties": {
+            "graph_type": "LINE",
+            "time_range": "1",
+            "display_unit": "GB"
+          }
+        },
+        {
+          "widget_name": "APM Server Network I/O",
+          "description": "Network traffic of the host running APM Server.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "bytes_in",
+              "metric_path": "metrics/network/bytes_in",
+              "service_name": "ELASTIC_APM_SERVER",
+              "component_name": "APM_SERVER"
+            },
+            {
+              "name": "bytes_out",
+              "metric_path": "metrics/network/bytes_out",
+              "service_name": "ELASTIC_APM_SERVER",
+              "component_name": "APM_SERVER"
+            }
+          ],
+          "values": [
+            {
+              "name": "In",
+              "value": "${bytes_in/1024}"
+            },
+            {
+              "name": "Out",
+              "value": "${bytes_out/1024}"
+            }
+          ],
+          "properties": {
+            "graph_type": "LINE",
+            "time_range": "1",
+            "display_unit": "KB"
+          }
+        }
+      ]
+    },
+    {
+      "layout_name": "default_elastic_apm_server_heatmap",
+      "display_name": "Standard APM Server Heatmap",
+      "section_name": "ELASTIC_APM_SERVER_HEATMAPS",
+      "widgetLayoutInfo": [
+        {
+          "widget_name": "APM Server CPU User",
+          "default_section_name": "ELASTIC_APM_SERVER_HEATMAPS",
+          "description": "CPU user usage of the APM Server host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "cpu_user",
+              "metric_path": "metrics/cpu/cpu_user",
+              "service_name": "ELASTIC_APM_SERVER",
+              "component_name": "APM_SERVER"
+            }
+          ],
+          "values": [
+            {
+              "name": "CPU User",
+              "value": "${cpu_user}"
+            }
+          ],
+          "properties": {
+            "display_unit": "%",
+            "max_limit": "100"
+          }
+        },
+        {
+          "widget_name": "APM Server CPU System",
+          "default_section_name": "ELASTIC_APM_SERVER_HEATMAPS",
+          "description": "CPU system usage of the APM Server host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "cpu_system",
+              "metric_path": "metrics/cpu/cpu_system",
+              "service_name": "ELASTIC_APM_SERVER",
+              "component_name": "APM_SERVER"
+            }
+          ],
+          "values": [
+            {
+              "name": "CPU System",
+              "value": "${cpu_system}"
+            }
+          ],
+          "properties": {
+            "display_unit": "%",
+            "max_limit": "100"
+          }
+        },
+        {
+          "widget_name": "APM Server Memory Free",
+          "default_section_name": "ELASTIC_APM_SERVER_HEATMAPS",
+          "description": "Free memory of the APM Server host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "mem_free",
+              "metric_path": "metrics/memory/mem_free",
+              "service_name": "ELASTIC_APM_SERVER",
+              "component_name": "APM_SERVER"
+            }
+          ],
+          "values": [
+            {
+              "name": "Memory Free",
+              "value": "${mem_free/1048576}"
+            }
+          ],
+          "properties": {
+            "display_unit": "GB",
+            "max_limit": "32"
+          }
+        },
+        {
+          "widget_name": "APM Server Disk Free",
+          "default_section_name": "ELASTIC_APM_SERVER_HEATMAPS",
+          "description": "Free disk of the APM Server host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "disk_free",
+              "metric_path": "metrics/disk/disk_free",
+              "service_name": "ELASTIC_APM_SERVER",
+              "component_name": "APM_SERVER"
+            }
+          ],
+          "values": [
+            {
+              "name": "Disk Free",
+              "value": "${disk_free/1048576}"
+            }
+          ],
+          "properties": {
+            "display_unit": "GB",
+            "max_limit": "200"
+          }
+        },
+        {
+          "widget_name": "APM Server Network In",
+          "default_section_name": "ELASTIC_APM_SERVER_HEATMAPS",
+          "description": "Network in of the APM Server host.",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "bytes_in",
+              "metric_path": "metrics/network/bytes_in",
+              "service_name": "ELASTIC_APM_SERVER",
+              "component_name": "APM_SERVER"
+            }
+          ],
+          "values": [
+            {
+              "name": "Network In",
+              "value": "${bytes_in/1024}"
+            }
+          ],
+          "properties": {
+            "display_unit": "KB",
+            "max_limit": "100000"
+          }
+        }
+      ]
+    }
+  ]
+}

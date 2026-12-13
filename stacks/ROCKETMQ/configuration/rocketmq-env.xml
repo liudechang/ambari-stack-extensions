@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>rocketmq_home</name>
+        <value>/data/rocketmq/rocketmq-all-5.5.1-bin-release</value>
+        <description>RocketMQ 安装根目录（包含 bin/conf/lib）</description>
+        <display-name>RocketMQ 安装目录</display-name>
+    </property>
+
+    <property>
+        <name>rocketmq_user</name>
+        <value>root</value>
+        <description>运行 RocketMQ 服务的用户</description>
+        <display-name>运行用户</display-name>
+    </property>
+
+    <property>
+        <name>java_home</name>
+        <value>/usr/lib/jvm/java-1.8.0-openjdk</value>
+        <description>RocketMQ 使用的 JDK 路径（推荐 JDK 8）</description>
+        <display-name>JDK 路径</display-name>
+    </property>
+
+    <property>
+        <name>namesrv_heap_size</name>
+        <value>512</value>
+        <description>NameServer JVM 堆大小</description>
+        <display-name>NameServer 堆大小</display-name>
+        <value-attributes>
+            <type>int</type>
+            <unit>MB</unit>
+            <minimum>256</minimum>
+            <maximum>8192</maximum>
+            <increment-step>128</increment-step>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>broker_heap_size</name>
+        <value>1024</value>
+        <description>Broker JVM 堆大小</description>
+        <display-name>Broker 堆大小</display-name>
+        <value-attributes>
+            <type>int</type>
+            <unit>MB</unit>
+            <minimum>512</minimum>
+            <maximum>16384</maximum>
+            <increment-step>256</increment-step>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>log_dir</name>
+        <value>/data/rocketmq/logs</value>
+        <description>RocketMQ 日志目录</description>
+        <display-name>日志目录</display-name>
+    </property>
+
+    <property>
+        <name>dashboard_enabled</name>
+        <value>true</value>
+        <description>是否随 NameServer 一并启动/停止 RocketMQ Dashboard（Web UI）</description>
+        <display-name>启用 Dashboard</display-name>
+        <value-attributes>
+            <type>boolean</type>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>dashboard_home</name>
+        <value>/data/rocketmq/dashboard</value>
+        <description>RocketMQ Dashboard 安装目录（存放 rocketmq-dashboard-*.jar）</description>
+        <display-name>Dashboard 目录</display-name>
+    </property>
+
+    <property>
+        <name>dashboard_port</name>
+        <value>8081</value>
+        <description>RocketMQ Dashboard Web 端口（摘要页“快速链接”使用）</description>
+        <display-name>Dashboard 端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>dashboard_heap_size</name>
+        <value>512</value>
+        <description>RocketMQ Dashboard JVM 堆大小</description>
+        <display-name>Dashboard 堆大小</display-name>
+        <value-attributes>
+            <type>int</type>
+            <unit>MB</unit>
+            <minimum>256</minimum>
+            <maximum>2048</maximum>
+            <increment-step>128</increment-step>
+        </value-attributes>
+    </property>
+
+</configuration>

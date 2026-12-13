@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>metricbeat_home</name>
+        <value>/data/metricbeat/metricbeat-9.2.3-linux-x86_64</value>
+        <description>Metricbeat 安装根目录</description>
+        <display-name>Metricbeat 安装目录</display-name>
+    </property>
+
+    <property>
+        <name>metricbeat_user</name>
+        <value>metricbeat</value>
+        <description>运行 Metricbeat 的系统用户</description>
+        <display-name>运行用户</display-name>
+    </property>
+
+    <property>
+        <name>log_dir</name>
+        <value>/data/metricbeat/logs</value>
+        <description>日志目录</description>
+        <display-name>日志目录</display-name>
+    </property>
+
+    <property>
+        <name>pid_dir</name>
+        <value>/data/metricbeat/run</value>
+        <description>PID 文件目录</description>
+        <display-name>PID 目录</display-name>
+    </property>
+
+    <property>
+        <name>data_dir</name>
+        <value>/data/metricbeat/data</value>
+        <description>数据目录（registry）</description>
+        <display-name>数据目录</display-name>
+    </property>
+
+</configuration>

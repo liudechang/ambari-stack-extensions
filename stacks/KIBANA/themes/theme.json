@@ -1,0 +1,88 @@
+{
+  "name": "default",
+  "description": "Default theme for KIBANA service",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "settings",
+            "display-name": "Settings",
+            "layout": {
+              "tab-columns": "2",
+              "tab-rows": "1",
+              "sections": [
+                {
+                  "name": "section-kibana",
+                  "display-name": "Kibana",
+                  "row-index": "0",
+                  "column-index": "0",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-kibana-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                },
+                {
+                  "name": "section-general",
+                  "display-name": "General",
+                  "row-index": "0",
+                  "column-index": "1",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-general-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "widgets": [
+      { "config": "kibana-site/server_port", "widget": { "type": "text-field" } },
+      { "config": "kibana-site/server_host", "widget": { "type": "text-field" } },
+      { "config": "kibana-site/server_name", "widget": { "type": "text-field" } },
+      { "config": "kibana-site/elasticsearch_hosts", "widget": { "type": "text-field" } },
+      { "config": "kibana-env/kibana_home", "widget": { "type": "directory" } },
+      { "config": "kibana-env/kibana_user", "widget": { "type": "text-field" } },
+      { "config": "kibana-env/heap_size", "widget": { "type": "text-field" } },
+      { "config": "kibana-env/data_dir", "widget": { "type": "directory" } },
+      { "config": "kibana-env/log_dir", "widget": { "type": "directory" } },
+      { "config": "kibana-env/pid_dir", "widget": { "type": "directory" } }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        { "config": "kibana-site/server_port", "subsection-name": "subsection-kibana-col1" },
+        { "config": "kibana-site/server_host", "subsection-name": "subsection-kibana-col1" },
+        { "config": "kibana-site/server_name", "subsection-name": "subsection-kibana-col1" },
+        { "config": "kibana-site/elasticsearch_hosts", "subsection-name": "subsection-kibana-col1" },
+        { "config": "kibana-env/kibana_home", "subsection-name": "subsection-general-col1" },
+        { "config": "kibana-env/kibana_user", "subsection-name": "subsection-general-col1" },
+        { "config": "kibana-env/heap_size", "subsection-name": "subsection-general-col1" },
+        { "config": "kibana-env/data_dir", "subsection-name": "subsection-general-col1" },
+        { "config": "kibana-env/log_dir", "subsection-name": "subsection-general-col1" },
+        { "config": "kibana-env/pid_dir", "subsection-name": "subsection-general-col1" }
+      ]
+    }
+  }
+}

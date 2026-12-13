@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>http_port</name>
+        <value>8030</value>
+        <description>FE HTTP 端口（Web UI）</description>
+        <display-name>FE Web UI 端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>rpc_port</name>
+        <value>9020</value>
+        <description>FE 内部 RPC 端口</description>
+        <display-name>FE RPC 端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>query_port</name>
+        <value>9030</value>
+        <description>FE MySQL 协议查询端口</description>
+        <display-name>FE 查询端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>edit_log_port</name>
+        <value>9010</value>
+        <description>FE 元数据日志端口（FE 间通信）</description>
+        <display-name>FE 元数据端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>priority_networks</name>
+        <value>192.0.2.0/24</value>
+        <description>FE 优先使用的网段（避免选错网卡）</description>
+        <display-name>FE 优先网段</display-name>
+    </property>
+
+</configuration>

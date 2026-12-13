@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<metainfo>
+    <schemaVersion>2.0</schemaVersion>
+    <services>
+        <service>
+            <name>FILEBEAT</name>
+            <displayName>Filebeat</displayName>
+            <comment>Filebeat 是 Elastic 的轻量日志采集器，将系统/服务日志发送到 Logstash 或 Elasticsearch，供 Kibana Observability 的 Logs 分析。</comment>
+            <version>9.2.3</version>
+            <components>
+
+                <component>
+                    <name>FILEBEAT</name>
+                    <displayName>Filebeat</displayName>
+                    <category>SLAVE</category>
+                    <cardinality>ALL</cardinality>
+                    <commandScript>
+                        <script>scripts/filebeat.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>600</timeout>
+                    </commandScript>
+                    <logs>
+                        <log>
+                            <logId>filebeat</logId>
+                            <primary>true</primary>
+                        </log>
+                    </logs>
+                </component>
+
+            </components>
+
+            <commandScript>
+                <script>scripts/service_check.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>300</timeout>
+            </commandScript>
+
+            <configuration-dependencies>
+                <config-type>filebeat-env</config-type>
+                <config-type>filebeat-site</config-type>
+            </configuration-dependencies>
+
+            <themes>
+                <theme>
+                    <fileName>theme.json</fileName>
+                    <default>true</default>
+                </theme>
+            </themes>
+
+            <restartRequiredAfterChange>true</restartRequiredAfterChange>
+        </service>
+    </services>
+</metainfo>

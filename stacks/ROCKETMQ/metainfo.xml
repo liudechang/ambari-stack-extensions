@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<metainfo>
+    <schemaVersion>2.0</schemaVersion>
+    <services>
+        <service>
+            <name>ROCKETMQ</name>
+            <displayName>RocketMQ</displayName>
+            <comment>Apache RocketMQ 是分布式消息中间件，提供低延迟、高可靠的消息发布与订阅能力，适用于业务解耦、流量削峰与异步通信等场景。</comment>
+            <version>5.5.1</version>
+            <components>
+
+                <component>
+                    <name>ROCKETMQ_NAMESRV</name>
+                    <displayName>RocketMQ NameServer</displayName>
+                    <category>MASTER</category>
+                    <cardinality>1+</cardinality>
+                    <commandScript>
+                        <script>scripts/rocketmq_namesrv.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>1200</timeout>
+                    </commandScript>
+                    <logs>
+                        <log>
+                            <logId>rocketmq_namesrv</logId>
+                            <primary>true</primary>
+                        </log>
+                    </logs>
+                </component>
+
+                <component>
+                    <name>ROCKETMQ_BROKER</name>
+                    <displayName>RocketMQ Broker</displayName>
+                    <category>SLAVE</category>
+                    <cardinality>1+</cardinality>
+                    <commandScript>
+                        <script>scripts/rocketmq_broker.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>1200</timeout>
+                    </commandScript>
+                    <logs>
+                        <log>
+                            <logId>rocketmq_broker</logId>
+                            <primary>true</primary>
+                        </log>
+                    </logs>
+                </component>
+
+            </components>
+
+            <commandScript>
+                <script>scripts/service_check.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>300</timeout>
+            </commandScript>
+
+            <configuration-dependencies>
+                <config-type>rocketmq-env</config-type>
+                <config-type>namesrv</config-type>
+                <config-type>broker</config-type>
+            </configuration-dependencies>
+
+            <quickLinksConfigurations>
+                <quickLinksConfiguration>
+                    <fileName>quicklinks.json</fileName>
+                    <default>true</default>
+                </quickLinksConfiguration>
+            </quickLinksConfigurations>
+
+            <themes>
+                <theme>
+                    <fileName>theme.json</fileName>
+                    <default>true</default>
+                </theme>
+            </themes>
+
+            <restartRequiredAfterChange>true</restartRequiredAfterChange>
+        </service>
+    </services>
+</metainfo>

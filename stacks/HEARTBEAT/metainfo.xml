@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<metainfo>
+    <schemaVersion>2.0</schemaVersion>
+    <services>
+        <service>
+            <name>HEARTBEAT</name>
+            <displayName>Heartbeat</displayName>
+            <comment>Heartbeat 是 Elastic 的轻量运行状态监控器，定期探测 HTTP/TCP/ICMP 端点，将可用性数据写入 Elasticsearch，供 Kibana Observability 的 Uptime 分析。</comment>
+            <version>9.2.3</version>
+            <components>
+
+                <component>
+                    <name>HEARTBEAT</name>
+                    <displayName>Heartbeat</displayName>
+                    <category>SLAVE</category>
+                    <cardinality>1</cardinality>
+                    <commandScript>
+                        <script>scripts/heartbeat.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>600</timeout>
+                    </commandScript>
+                    <logs>
+                        <log>
+                            <logId>heartbeat</logId>
+                            <primary>true</primary>
+                        </log>
+                    </logs>
+                </component>
+
+            </components>
+
+            <commandScript>
+                <script>scripts/service_check.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>300</timeout>
+            </commandScript>
+
+            <configuration-dependencies>
+                <config-type>heartbeat-env</config-type>
+                <config-type>heartbeat-site</config-type>
+            </configuration-dependencies>
+
+            <themes>
+                <theme>
+                    <fileName>theme.json</fileName>
+                    <default>true</default>
+                </theme>
+            </themes>
+
+            <restartRequiredAfterChange>true</restartRequiredAfterChange>
+        </service>
+    </services>
+</metainfo>

@@ -1,0 +1,27 @@
+{
+  "name": "default",
+  "description": "Doris quick links configuration",
+  "configuration": {
+    "protocol": {
+      "type": "http",
+      "checks": []
+    },
+    "links": [
+      {
+        "name": "doris_web_ui",
+        "label": "Doris Web UI",
+        "component_name": "DORIS_FE",
+        "url": "%@://%@:%@/",
+        "requires_user_name": "false",
+        "port": {
+          "http_property": "http_port",
+          "http_default_port": "8030",
+          "https_property": "http_port",
+          "https_default_port": "8030",
+          "regex": "(\\d+)",
+          "site": "fe"
+        }
+      }
+    ]
+  }
+}

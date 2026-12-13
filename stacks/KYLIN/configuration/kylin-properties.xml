@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>server_port</name>
+        <value>7070</value>
+        <description>Kylin Web UI 与 REST API 端口</description>
+        <display-name>Kylin 服务端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>server_mode</name>
+        <value>all</value>
+        <description>Kylin 运行模式（all / query / job）</description>
+        <display-name>运行模式</display-name>
+    </property>
+
+    <property>
+        <name>zk_connect_string</name>
+        <value>ambari-node1.example.com:2181,ambari-node2.example.com:2181,ambari-node3.example.com:2181</value>
+        <description>ZooKeeper 连接串（Kylin 服务发现）</description>
+        <display-name>ZooKeeper 连接串</display-name>
+    </property>
+
+    <property>
+        <name>metadata_url</name>
+        <value>kylin_metadata@jdbc,driverClassName=org.postgresql.Driver,url=jdbc:postgresql://localhost:5432/kylin,username=kylin,password=CHANGE_ME</value>
+        <description>Kylin 元数据库 JDBC 连接（本机 PostgreSQL）</description>
+        <display-name>元数据库连接</display-name>
+    </property>
+
+    <property>
+        <name>hdfs_working_dir</name>
+        <value>/kylin</value>
+        <description>Kylin 在 HDFS 上的工作目录</description>
+        <display-name>HDFS 工作目录</display-name>
+    </property>
+
+</configuration>

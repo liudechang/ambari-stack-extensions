@@ -1,0 +1,82 @@
+{
+  "name": "default",
+  "description": "Default theme for FILEBEAT service",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "settings",
+            "display-name": "Settings",
+            "layout": {
+              "tab-columns": "2",
+              "tab-rows": "1",
+              "sections": [
+                {
+                  "name": "section-filebeat",
+                  "display-name": "Filebeat",
+                  "row-index": "0",
+                  "column-index": "0",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-filebeat-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                },
+                {
+                  "name": "section-general",
+                  "display-name": "General",
+                  "row-index": "0",
+                  "column-index": "1",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-general-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "widgets": [
+      { "config": "filebeat-site/logstash_hosts", "widget": { "type": "text-field" } },
+      { "config": "filebeat-site/log_paths", "widget": { "type": "text-field" } },
+      { "config": "filebeat-env/filebeat_home", "widget": { "type": "directory" } },
+      { "config": "filebeat-env/run_as_user", "widget": { "type": "text-field" } },
+      { "config": "filebeat-env/log_dir", "widget": { "type": "directory" } },
+      { "config": "filebeat-env/pid_dir", "widget": { "type": "directory" } },
+      { "config": "filebeat-env/data_dir", "widget": { "type": "directory" } }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        { "config": "filebeat-site/logstash_hosts", "subsection-name": "subsection-filebeat-col1" },
+        { "config": "filebeat-site/log_paths", "subsection-name": "subsection-filebeat-col1" },
+        { "config": "filebeat-env/filebeat_home", "subsection-name": "subsection-general-col1" },
+        { "config": "filebeat-env/run_as_user", "subsection-name": "subsection-general-col1" },
+        { "config": "filebeat-env/log_dir", "subsection-name": "subsection-general-col1" },
+        { "config": "filebeat-env/pid_dir", "subsection-name": "subsection-general-col1" },
+        { "config": "filebeat-env/data_dir", "subsection-name": "subsection-general-col1" }
+      ]
+    }
+  }
+}

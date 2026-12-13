@@ -1,0 +1,90 @@
+{
+  "name": "default",
+  "description": "Default theme for LOGSTASH service",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "settings",
+            "display-name": "Settings",
+            "layout": {
+              "tab-columns": "2",
+              "tab-rows": "1",
+              "sections": [
+                {
+                  "name": "section-logstash",
+                  "display-name": "Logstash",
+                  "row-index": "0",
+                  "column-index": "0",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-logstash-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                },
+                {
+                  "name": "section-general",
+                  "display-name": "General",
+                  "row-index": "0",
+                  "column-index": "1",
+                  "row-span": "1",
+                  "column-span": "1",
+                  "section-columns": "1",
+                  "section-rows": "1",
+                  "subsections": [
+                    {
+                      "name": "subsection-general-col1",
+                      "row-index": "0",
+                      "column-index": "0",
+                      "row-span": "1",
+                      "column-span": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "widgets": [
+      { "config": "logstash-site/api_port", "widget": { "type": "text-field" } },
+      { "config": "logstash-site/beats_port", "widget": { "type": "text-field" } },
+      { "config": "logstash-site/tcp_port", "widget": { "type": "text-field" } },
+      { "config": "logstash-site/elasticsearch_hosts", "widget": { "type": "text-field" } },
+      { "config": "logstash-site/pipeline_workers", "widget": { "type": "text-field" } },
+      { "config": "logstash-env/logstash_home", "widget": { "type": "directory" } },
+      { "config": "logstash-env/logstash_user", "widget": { "type": "text-field" } },
+      { "config": "logstash-env/heap_size", "widget": { "type": "text-field" } },
+      { "config": "logstash-env/data_dir", "widget": { "type": "directory" } },
+      { "config": "logstash-env/log_dir", "widget": { "type": "directory" } },
+      { "config": "logstash-env/pid_dir", "widget": { "type": "directory" } }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        { "config": "logstash-site/api_port", "subsection-name": "subsection-logstash-col1" },
+        { "config": "logstash-site/beats_port", "subsection-name": "subsection-logstash-col1" },
+        { "config": "logstash-site/tcp_port", "subsection-name": "subsection-logstash-col1" },
+        { "config": "logstash-site/elasticsearch_hosts", "subsection-name": "subsection-logstash-col1" },
+        { "config": "logstash-site/pipeline_workers", "subsection-name": "subsection-logstash-col1" },
+        { "config": "logstash-env/logstash_home", "subsection-name": "subsection-general-col1" },
+        { "config": "logstash-env/logstash_user", "subsection-name": "subsection-general-col1" },
+        { "config": "logstash-env/heap_size", "subsection-name": "subsection-general-col1" },
+        { "config": "logstash-env/data_dir", "subsection-name": "subsection-general-col1" },
+        { "config": "logstash-env/log_dir", "subsection-name": "subsection-general-col1" },
+        { "config": "logstash-env/pid_dir", "subsection-name": "subsection-general-col1" }
+      ]
+    }
+  }
+}

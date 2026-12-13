@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration supports_adding_forbidden="false">
+
+    <property>
+        <name>cluster_name</name>
+        <value>poc-es</value>
+        <description>Elasticsearch 集群名称</description>
+        <display-name>集群名称</display-name>
+    </property>
+
+    <property>
+        <name>node_name</name>
+        <value></value>
+        <description>节点名称，留空时使用 Ambari 主机名</description>
+        <display-name>节点名称</display-name>
+    </property>
+
+    <property>
+        <name>http_port</name>
+        <value>9200</value>
+        <description>HTTP REST 端口</description>
+        <display-name>HTTP 端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>transport_port</name>
+        <value>9300</value>
+        <description>节点间传输端口</description>
+        <display-name>Transport 端口</display-name>
+        <value-attributes>
+            <type>int</type>
+            <minimum>1024</minimum>
+            <maximum>65535</maximum>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>network_host</name>
+        <value>0.0.0.0</value>
+        <description>监听地址，0.0.0.0 表示所有网卡</description>
+        <display-name>监听地址</display-name>
+    </property>
+
+    <property>
+        <name>discovery_type</name>
+        <value>single-node</value>
+        <description>发现方式；单节点 POC 使用 single-node</description>
+        <display-name>发现方式</display-name>
+    </property>
+
+    <property>
+        <name>xpack_security_enabled</name>
+        <value>true</value>
+        <description>是否启用 X-Pack Security（账号密码）；POC 启用（HTTP 明文，仅内网）</description>
+        <display-name>启用 Security</display-name>
+        <value-attributes>
+            <type>boolean</type>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>xpack_security_http_ssl_enabled</name>
+        <value>false</value>
+        <description>是否启用 HTTP TLS；POC 关闭（Kibana/Beats 使用 Basic Auth 明文连接）</description>
+        <display-name>启用 HTTP TLS</display-name>
+        <value-attributes>
+            <type>boolean</type>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>xpack_ml_enabled</name>
+        <value>false</value>
+        <description>是否启用 X-Pack Machine Learning；POC 关闭以节省内存</description>
+        <display-name>启用 Machine Learning</display-name>
+        <value-attributes>
+            <type>boolean</type>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>bootstrap_memory_lock</name>
+        <value>false</value>
+        <description>是否锁定 JVM 内存（需要 memlock 限制）</description>
+        <display-name>锁定内存</display-name>
+        <value-attributes>
+            <type>boolean</type>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>http_cors_enabled</name>
+        <value>true</value>
+        <description>是否启用 HTTP CORS（Ambari 摘要页通过浏览器直接访问 Elasticsearch REST）</description>
+        <display-name>启用 CORS</display-name>
+        <value-attributes>
+            <type>boolean</type>
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>http_cors_allow_origin</name>
+        <value>*</value>
+        <description>允许的跨域来源（POC 使用 *）</description>
+        <display-name>CORS 允许来源</display-name>
+    </property>
+
+</configuration>
